@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package taskmanager;
+option go_package = "github.com/neversi/solana-hackaton/taskmanager/pkg/pb/taskmanager";
+
+import "taskmanager/task_status.proto";
+
+message TaskServiceResponse {
+  string task_id = 1;
+  TaskStatus status = 2;
+  string failure_reason = 3;
+}

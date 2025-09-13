@@ -1,0 +1,225 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "OwLidar Swaps API",
+    "version": "0.1"
+  },
+  "tags": [
+    {
+      "name": "PriceConverter"
+    }
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/v1/converter/tokens/pair": {
+      "post": {
+        "summary": "Конвертация 2-х токенов по их количеству",
+        "description": "Конвертация 2-х токенов по их количеству",
+        "operationId": "PriceConverter_GetSolanaPairPriceInfo",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/priceconverterGetSolanaPairPriceInfoResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/priceconverterGetSolanaPairPriceInfoRequest"
+            }
+          }
+        ],
+        "tags": [
+          "Конвертация"
+        ]
+      }
+    },
+    "/v1/converter/tokens/pair/usd": {
+      "post": {
+        "summary": "Конвертация 2-х токенов по цене",
+        "description": "Конвертация 2-х токенов по цене",
+        "operationId": "PriceConverter_GetSolanaPairPriceInfoUSD",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/priceconverterGetSolanaPairPriceInfoResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/priceconverterGetSolanaPairPriceInfoUSDRequest"
+            }
+          }
+        ],
+        "tags": [
+          "Конвертация"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "priceconverterBlockchain": {
+      "type": "string",
+      "enum": [
+        "Ethereum",
+        "Solana"
+      ],
+      "default": "Ethereum"
+    },
+    "priceconverterGetSolanaPairPriceInfoRequest": {
+      "type": "object",
+      "properties": {
+        "tokenFrom": {
+          "$ref": "#/definitions/priceconverterToken"
+        },
+        "tokenTo": {
+          "$ref": "#/definitions/priceconverterToken"
+        },
+        "tokenAmount": {
+          "type": "string"
+        },
+        "isFrom": {
+          "type": "boolean"
+        }
+      }
+    },
+    "priceconverterGetSolanaPairPriceInfoResponse": {
+      "type": "object",
+      "properties": {
+        "tokenAmountFrom": {
+          "type": "string"
+        },
+        "tokenAmountTo": {
+          "type": "string"
+        },
+        "usdtPriceFrom": {
+          "type": "string"
+        },
+        "usdtPriceTo": {
+          "type": "string"
+        }
+      }
+    },
+    "priceconverterGetSolanaPairPriceInfoUSDRequest": {
+      "type": "object",
+      "properties": {
+        "tokenFrom": {
+          "$ref": "#/definitions/priceconverterToken"
+        },
+        "tokenTo": {
+          "$ref": "#/definitions/priceconverterToken"
+        },
+        "usdAmount": {
+          "type": "string"
+        },
+        "isFrom": {
+          "type": "boolean"
+        }
+      }
+    },
+    "priceconverterGetTokenAmountResponse": {
+      "type": "object",
+      "properties": {
+        "tokenAmount": {
+          "type": "string"
+        }
+      }
+    },
+    "priceconverterGetTokenPriceResponse": {
+      "type": "object",
+      "properties": {
+        "tokenAddress": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "exchangeName": {
+          "type": "string"
+        },
+        "usdPrice": {
+          "type": "string"
+        }
+      }
+    },
+    "priceconverterGetUSDAmountResponse": {
+      "type": "object",
+      "properties": {
+        "usdAmount": {
+          "type": "string"
+        }
+      }
+    },
+    "priceconverterToken": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "decimal": {
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    },
+    "protobufAny": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {}
+    },
+    "rpcStatus": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    }
+  }
+}

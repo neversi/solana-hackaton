@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package accountmanager;
+option go_package = "github.com/neversi/solana-hackaton/solanafilter/pkg/pb/accountmanager";
+
+service AccountManager {
+    rpc GetMultipleAccountRaw(GetAccountRequest) returns (GetAccountResponse);
+}
+
+message GetAccountRequest {
+    repeated bytes accounts = 1;
+}
+
+message GetAccountResponse {
+    map<string, bytes> accountsData = 1;
+}

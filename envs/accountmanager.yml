@@ -1,0 +1,29 @@
+envsFromSecrets:
+  # SOLANA Cluster
+  SOLANA_CLUSTER_NAME:
+    secretName: solana/rpc
+    secretKey: name
+  SOLANA_CLUSTER_WS:
+    secretName: solana/rpc
+    secretKey: ws
+  SOLANA_CLUSTER_RPC:
+    secretName: solana/rpc
+    secretKey: rpc
+
+  # Redis
+  REDIS_ADDRESS:
+    secretName: solana/redis
+    secretKey: address
+  REDIS_PASSWORD:
+    secretName: solana/redis
+    secretKey: password
+  REDIS_DB:
+    secretName: solana/redis
+    secretKey: db
+
+env:
+  LOG_LEVEL: "DEBUG"
+
+  SOLANA_CLUSTER_RPS: 12
+
+  POLLING_FREQUENCY: 1 

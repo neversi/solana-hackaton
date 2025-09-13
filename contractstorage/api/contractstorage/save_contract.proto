@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package contractstorage;
+option go_package = "github.com/neversi/solana-hackaton/contractstorage/pkg/pb/contractstorage";
+
+message GetContractABIRequest {
+  string blockchain_symbol = 1;
+  string blockchain_address = 2;
+}
+
+message GetContractABIResponse {
+  bytes abi = 1;
+}
+
+message SaveContractByAddressRequest {
+  string blockchain_symbol = 1;
+  repeated ContractModel address = 2;
+}
+
+message SaveContractByAddressResponse {
+  repeated ContractModelResponse existed = 1;
+  repeated ContractModelResponse new = 2;
+}
+
+message ContractModel {
+  string address = 1;
+  string name = 2;
+  string text = 3;
+  FilterType type = 4;
+}
+
+message ContractModelResponse {
+  string address = 1;
+  string name = 2;
+  FilterType type = 3;
+  bytes abi = 4;
+}
+
+enum FilterType {
+  DEX = 0;
+  Coin = 1;
+}

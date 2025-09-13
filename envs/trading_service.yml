@@ -1,0 +1,67 @@
+envsFromSecrets:
+  # PostgreSQL
+  TRADING_SERVICE_POSTGRESQL_HOST:
+    secretName: wallets/postgres
+    secretKey: host
+  TRADING_SERVICE_POSTGRESQL_USER:
+    secretName: wallets/postgres
+    secretKey: user
+  TRADING_SERVICE_POSTGRESQL_USER_ADMIN:
+    secretName: wallets/postgres
+    secretKey: user
+  TRADING_SERVICE_POSTGRESQL_PASSWORD:
+    secretName: wallets/postgres
+    secretKey: password
+  TRADING_SERVICE_POSTGRESQL_PASSWORD_ADMIN:
+    secretName: wallets/postgres
+    secretKey: password
+
+  # Kafka
+  TRADING_SERVICE_KAFKA_BROKERS:
+    secretName: wallets/kafka
+    secretKey: brokers
+  TRADING_SERVICE_KAFKA_LOGIN:
+    secretName: wallets/kafka
+    secretKey: login
+  TRADING_SERVICE_KAFKA_PASSWORD:
+    secretName: wallets/kafka
+    secretKey: password
+  TRADING_SERVICE_KAFKA_SASL_MECHANISM:
+    secretName: wallets/kafka
+    secretKey: mechanism
+
+  # Redis
+  TRADING_SERVICE_REDIS_ADDRESS:
+    secretName: wallets/redis
+    secretKey: address
+  TRADING_SERVICE_REDIS_PASSWORD:
+    secretName: wallets/redis
+    secretKey: password
+  TRADING_SERVICE_REDIS_DB:
+    secretName: wallets/redis
+    secretKey: db
+
+env:
+  TRADING_SERVICE_LOG_LEVEL: 'INFO'
+
+  # Kafka config
+  TRADING_SERVICE_KAFKA_CLIENT_ID: 'trading-service'
+  TRADING_SERVICE_KAFKA_CONSUMER_GROUP: 'trading-service'
+  TRADING_SERVICE_KAFKA_CONSUMER_COUNT: '1'
+  TRADING_SERVICE_KAFKA_CONSUMER_WORKER_COUNT: '3'
+  TRADING_SERVICE_KAFKA_MAX_PROCESSING_TIME: '100ms'
+  TRADING_SERVICE_KAFKA_INITIAL_CONSUMER_OFFSET: '-1'
+
+  # Kafka Topics
+  TRADING_SERVICE_KAFKA_ENDPOINT_PARSE_TOPIC: 'wallets_sender_endpoint_parse_topic'
+
+  AUTH_ENABLED: 'false'
+
+  TRADING_SERVICE_CLICK_HOUSE_DATABASE: 'analytics'
+  TRADING_SERVICE_CLICK_HOUSE_HOST: 'clickhouse-analytics'
+  TRADING_SERVICE_CLICK_HOUSE_PASSWORD: 'admin'
+  TRADING_SERVICE_CLICK_HOUSE_PORT: '9000'
+  TRADING_SERVICE_CLICK_HOUSE_PROTOCOL: '0'
+  TRADING_SERVICE_CLICK_HOUSE_USERNAME: 'user'
+
+  TRADING_SERVICE_TASK_MANAGER_CRON_SERVICE_ADDRESS: "taskproducer:9049"

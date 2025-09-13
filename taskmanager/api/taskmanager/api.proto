@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package taskmanager;
+option go_package = "github.com/neversi/solana-hackaton/taskmanager/pkg/pb/taskmanager";
+
+import "taskmanager/task_request.proto";
+import "taskmanager/task_response.proto";
+import "taskmanager/rpc_task.proto";
+
+service TaskManagerService {
+  rpc CreateTask(TaskRequest) returns (TaskResponse);
+
+  rpc GetTaskStatus(GetTaskStatusRequest) returns (GetTaskStatusResponse);
+  
+}

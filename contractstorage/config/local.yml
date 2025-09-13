@@ -1,0 +1,65 @@
+log_level: "DEBUG"
+
+env: "local"
+
+redis:
+  host: "localhost"
+  port: 6379
+  password: "cryptoowl"
+  db: 0
+  pool_size: 10
+  low_execution_time: "100ms"
+  max_retries: 3
+  min_retry_backoff: "8ms"
+  max_retry_backoff: "500ms"
+  dial_timeout: "5s"
+  read_timeout: "3s"
+  write_timeout: "3s"
+
+nats:
+  host: "nats:4222"
+  user: "user"
+  password: "admin"
+  filter_subject: "OWL.FilterSubject_001"
+
+contract_storage:
+  max_addresses_per_request: 100
+
+time_outs:
+  graceful_shutdown: 30s
+
+contract_manager:
+  eth_api_key: 5J9KE5YZIHP5SRHATGPUQIXVV4DMUU5S46
+  base_api_key: NWGMDDSK5YKWUJSXWE5ZIZ22PYI4K5PQJ9
+  bsc_api_key: 5EHYA5DXX5JSCR7ZZD7G27D2MJC8FEUK2K
+  timeout: 10s
+
+ethereum:
+  ethereum: "http"
+  eth_url: "https://mainnet.infura.io/v3/2c8816770272436380f9275d332f8209"
+  base_url: "https://base-mainnet.infura.io/v3/2c8816770272436380f9275d332f8209"
+  bsc_url: "https://bsc-mainnet.infura.io/v3/2c8816770272436380f9275d332f8209"
+  poller_time: 1s
+
+solana_cluster:
+  cluster_name: "quicknode"
+  cluster_ws: "wss://orbital-nameless-sanctuary.solana-mainnet.quiknode.pro/fff3cdc8e0c631163fd5022a51111a97cea0586b"
+  cluster_rpc: "https://orbital-nameless-sanctuary.solana-mainnet.quiknode.pro/fff3cdc8e0c631163fd5022a51111a97cea0586b"
+  rps: 10
+
+jupiter_worker:
+  enabled: true
+  poll_interval: 10s
+  batch_size: 100
+  api_endpoint: "https://lite-api.jup.ag/tokens/v1/mints/tradable"
+  http_timeout: 60s
+
+jupiter_ingest_worker:
+  enabled: true
+  source: strict
+  interval: 1h
+  batch_size: 1000
+  http_timeout: 30s
+  override: true
+  api_endpoint: "https://lite-api.jup.ag/tokens/v1/mints/tradable"
+  search_api_endpoint: "https://token.jup.ag/v2/search"

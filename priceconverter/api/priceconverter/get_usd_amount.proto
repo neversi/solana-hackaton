@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package priceconverter;
+option go_package = "github.com/neversi/solana-hackaton/priceconverter/pkg/pb/priceconverter";
+
+import "priceconverter/types.proto";
+
+message GetUSDAmountRequest {
+  string address = 1;
+  string token_amount = 2;
+  uint32 decimal = 3;
+  Blockchain blockchain = 4;
+  uint64 timestamp = 5;
+}
+
+message GetUSDAmountResponse {
+  string usd_amount = 1;
+}
+
+

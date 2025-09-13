@@ -1,0 +1,26 @@
+log_level: "DEBUG"
+
+env: "local"
+
+time_outs:
+  graceful_shutdown: 30s
+
+kafka:
+  brokers: ["localhost:9092"]
+  client_id: "dexscreener_service"
+  consumer_commit: true
+  consumer_group: "dexscreener"
+  consumer_return_errors: true
+  initial_consumer_offset: -1
+  consumer_worker_count: 1
+  login: ""
+  password: ""
+  sasl_mechanism: "SCRAM-SHA-256"
+  task_status_update_topic: "taskmanager-task-status-update"
+  task_request_topic: "taskmanager-task-request"
+  dex_screener_result_topic: "dex-screener-result"
+
+dex_screener:
+  base_url: "https://api.dexscreener.com/token-pairs/v1"
+  user_agent: "Mozilla/5.0"
+  timeout: 10s

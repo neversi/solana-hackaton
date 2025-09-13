@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package priceconverter;
+option go_package = "github.com/neversi/solana-hackaton/priceconverter/pkg/pb/priceconverter";
+
+enum Blockchain {
+  Ethereum = 0;
+  Solana = 1;
+}

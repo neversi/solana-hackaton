@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package taskmanager;
+option go_package = "github.com/neversi/solana-hackaton/taskmanager/pkg/pb/taskmanager";
+
+import "taskmanager/source.proto";
+import "taskmanager/task_payload.proto";
+
+
+message TaskRequest {
+  Source source = 1;
+  TaskPayload payload = 2;
+  string service = 3;
+}

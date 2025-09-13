@@ -1,0 +1,324 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "OwLidar Trading Service API",
+    "description": "API для управления торговыми данными и аналитикой",
+    "version": "0.1"
+  },
+  "tags": [
+    {
+      "name": "OrderService"
+    }
+  ],
+  "host": "api.owlidar.com",
+  "basePath": "/order",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/v1/orders/buy": {
+      "post": {
+        "summary": "Создание ордера на покупку",
+        "operationId": "OrderService_Buy",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orderBuyResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/orderBuyRequest"
+            }
+          }
+        ],
+        "tags": [
+          "Orders"
+        ],
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/orders/sell": {
+      "post": {
+        "summary": "Создание ордера на продажу",
+        "operationId": "OrderService_Sell",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orderSellResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/orderSellRequest"
+            }
+          }
+        ],
+        "tags": [
+          "Orders"
+        ],
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/orders/{traderAccount}": {
+      "get": {
+        "summary": "Получение всех активных ордеров",
+        "operationId": "OrderService_GetOrders",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orderGetOrdersResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "traderAccount",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Orders"
+        ],
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "orderBuyRequest": {
+      "type": "object",
+      "properties": {
+        "traderAccount": {
+          "type": "string"
+        },
+        "tokenAddress": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "string",
+          "format": "int64"
+        },
+        "decimals": {
+          "type": "string",
+          "format": "int64"
+        }
+      }
+    },
+    "orderBuyResponse": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/definitions/orderCode"
+        },
+        "message": {
+          "type": "string"
+        },
+        "priceUsd": {
+          "type": "number",
+          "format": "double"
+        }
+      }
+    },
+    "orderCode": {
+      "type": "string",
+      "enum": [
+        "CODE_OK",
+        "CODE_FAILED",
+        "CODE_UNAUTHORIZED",
+        "CODE_INSUFFICIENT_FUNDS"
+      ],
+      "default": "CODE_OK"
+    },
+    "orderGetOrdersResponse": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/definitions/orderCode"
+        },
+        "message": {
+          "type": "string"
+        },
+        "orders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/orderOrder"
+          }
+        }
+      }
+    },
+    "orderOrder": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "int64"
+        },
+        "traderAccount": {
+          "type": "string"
+        },
+        "tokenAddress": {
+          "type": "string"
+        },
+        "buyAmount": {
+          "type": "string",
+          "format": "int64"
+        },
+        "buyAmountInUsd": {
+          "type": "number",
+          "format": "double"
+        },
+        "sellAmount": {
+          "type": "string",
+          "format": "int64"
+        },
+        "sellAmountInUsd": {
+          "type": "number",
+          "format": "double"
+        },
+        "status": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "int64"
+        },
+        "PnL": {
+          "type": "number",
+          "format": "double"
+        },
+        "PnLInUSD": {
+          "type": "number",
+          "format": "double"
+        }
+      }
+    },
+    "orderSellRequest": {
+      "type": "object",
+      "properties": {
+        "traderAccount": {
+          "type": "string"
+        },
+        "tokenAddress": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "string",
+          "format": "int64"
+        },
+        "decimals": {
+          "type": "string",
+          "format": "int64"
+        }
+      }
+    },
+    "orderSellResponse": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "#/definitions/orderCode"
+        },
+        "message": {
+          "type": "string"
+        },
+        "priceUsd": {
+          "type": "number",
+          "format": "double"
+        }
+      }
+    },
+    "protobufAny": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {}
+    },
+    "rpcStatus": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    }
+  },
+  "securityDefinitions": {
+    "Bearer": {
+      "type": "apiKey",
+      "description": "Аутентификация через Session токен. Пример: 'Bearer \u003cphantom session\u003e...'",
+      "name": "Authorization",
+      "in": "header"
+    }
+  }
+}

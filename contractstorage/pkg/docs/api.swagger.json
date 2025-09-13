@@ -1,0 +1,386 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "OwLidar ContractStorage API",
+    "version": "0.1"
+  },
+  "tags": [
+    {
+      "name": "ContractStorage"
+    }
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/v1/contract/storage/list": {
+      "post": {
+        "summary": "Получить список токенов",
+        "description": "Получить список токенов соланы",
+        "operationId": "ContractStorage_ListSolanaTokens",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/contractstorageListSolanaTokensResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/contractstorageListSolanaTokensRequest"
+            }
+          }
+        ],
+        "tags": [
+          "Токены"
+        ]
+      }
+    },
+    "/v1/contract/storage/search/token": {
+      "post": {
+        "summary": "Найти токен по названию или символу",
+        "description": "Найти токен по названию или символу в солане",
+        "operationId": "ContractStorage_SearchSolanaTokens",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/contractstorageSearchSolanaTokensResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/contractstorageSearchSolanaTokensRequest"
+            }
+          }
+        ],
+        "tags": [
+          "Токены"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "contractstorageContractModel": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/definitions/contractstorageFilterType"
+        }
+      }
+    },
+    "contractstorageContractModelResponse": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/definitions/contractstorageFilterType"
+        },
+        "abi": {
+          "type": "string",
+          "format": "byte"
+        }
+      }
+    },
+    "contractstorageDEXInfo": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        }
+      }
+    },
+    "contractstorageFilterType": {
+      "type": "string",
+      "enum": [
+        "DEX",
+        "Coin"
+      ],
+      "default": "DEX"
+    },
+    "contractstorageGetContractABIResponse": {
+      "type": "object",
+      "properties": {
+        "abi": {
+          "type": "string",
+          "format": "byte"
+        }
+      }
+    },
+    "contractstorageGetDEXNameResponse": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "contractstorageGetSolanaTokenResponse": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "decimals": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "fromCache": {
+          "type": "boolean"
+        },
+        "imageUrl": {
+          "type": "string"
+        }
+      }
+    },
+    "contractstorageGetTokenTickerResponse": {
+      "type": "object",
+      "properties": {
+        "symbol": {
+          "type": "string"
+        },
+        "decimal": {
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    },
+    "contractstorageListDEXResponse": {
+      "type": "object",
+      "properties": {
+        "dexes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/contractstorageDEXInfo"
+          }
+        }
+      }
+    },
+    "contractstorageListSolanaTokensRequest": {
+      "type": "object",
+      "properties": {
+        "page": {
+          "type": "integer",
+          "format": "int32",
+          "title": "Номер страницы (начиная с 1), по умолчанию 1"
+        },
+        "pageSize": {
+          "type": "integer",
+          "format": "int32",
+          "title": "Размер страницы (по умолчанию 100, макс 1000)"
+        }
+      }
+    },
+    "contractstorageListSolanaTokensResponse": {
+      "type": "object",
+      "properties": {
+        "tokens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/contractstorageSolanaTokenView"
+          },
+          "title": "Токены из кеша"
+        },
+        "totalCount": {
+          "type": "integer",
+          "format": "int64",
+          "title": "Общее количество"
+        },
+        "currentPage": {
+          "type": "integer",
+          "format": "int32",
+          "title": "Текущая страница"
+        },
+        "totalPages": {
+          "type": "integer",
+          "format": "int32",
+          "title": "Всего страниц"
+        },
+        "pageSize": {
+          "type": "integer",
+          "format": "int32",
+          "title": "Размер страницы"
+        }
+      }
+    },
+    "contractstorageSaveContractByAddressResponse": {
+      "type": "object",
+      "properties": {
+        "existed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/contractstorageContractModelResponse"
+          }
+        },
+        "new": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/contractstorageContractModelResponse"
+          }
+        }
+      }
+    },
+    "contractstorageSearchSolanaTokensRequest": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string",
+          "title": "Поиск по адресу - возвращает 1 токен"
+        },
+        "name": {
+          "type": "string",
+          "title": "Поиск по имени - возвращает все токены с таким именем"
+        }
+      }
+    },
+    "contractstorageSearchSolanaTokensResponse": {
+      "type": "object",
+      "properties": {
+        "tokens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/contractstorageSolanaToken"
+          }
+        },
+        "totalCount": {
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    },
+    "contractstorageSolanaToken": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "decimals": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "imageUrl": {
+          "type": "string"
+        },
+        "fromCache": {
+          "type": "boolean"
+        }
+      }
+    },
+    "contractstorageSolanaTokenView": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string",
+          "title": "Адрес токена"
+        },
+        "name": {
+          "type": "string",
+          "title": "Имя токена"
+        },
+        "symbol": {
+          "type": "string",
+          "title": "Символ токена"
+        },
+        "decimals": {
+          "type": "integer",
+          "format": "int64",
+          "title": "Десятичность"
+        },
+        "imageUrl": {
+          "type": "string",
+          "title": "URL изображения"
+        }
+      }
+    },
+    "protobufAny": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {}
+    },
+    "rpcStatus": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    }
+  }
+}

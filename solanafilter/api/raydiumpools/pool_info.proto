@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package pools;
+option go_package = "github.com/neversi/solana-hackaton/solanafilter/pkg/pb/pools";
+
+
+message PoolInfo {
+  string DexAddress = 1;
+
+  string Token0 = 2;
+  string Token1 = 3;
+
+  string Price = 4;
+
+  int64 LastUpdated = 5;
+  uint64 LastUpdatedSlot = 6;
+}

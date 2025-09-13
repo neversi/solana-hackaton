@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package gmgn_parser;
+
+option go_package = "github.com/neversi/solana-hackaton/gmgn_parser/pkg/pb/gmgn_parser";
+import "gmgn_parser/daily_profit.proto";
+
+
+
+message HotWalletsRequest {
+   
+}
+message HotWalletsResponse {
+  int32 code = 1; // 0 - ok, 1 - error
+  string message = 2; // error message if code != 0
+ repeated HotWalletsData data = 3;
+}
+
+message HotWalletsData {
+  string walletAddress = 1;
+  string walletName = 2;
+  int32 holdTokensCount = 3;
+  double holdTokensSum = 4;
+  int32 totalSwap = 5; //buy + sell
+  double pnl = 6;
+  double realizedProfit = 7;
+  repeated DailyProfitData data = 8;
+}
+

@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package gmgn_parser;
+option go_package = "github.com/neversi/solana-hackaton/gmgn_parser/pkg/pb/gmgn_parser";
+
+import "gmgn_parser/swaps.proto";
+import "gmgn_parser/wallets.proto";
+import "gmgn_parser/traders.proto";
+import "gmgn_parser/candleBars.proto";
+import "gmgn_parser/new_pairs.proto";
+import "gmgn_parser/holders.proto";
+import "gmgn_parser/wallet_holdings.proto";
+import "gmgn_parser/wallet_stat.proto";
+import "gmgn_parser/daily_profit.proto";
+import "gmgn_parser/wallet_activity.proto";
+import "gmgn_parser/hot_wallets.proto";
+import "gmgn_parser/token_stat.proto";
+import "gmgn_parser/token_mcap.proto";
+
+service ParsingService {
+  rpc ParseSwaps(SwapsRequest) returns (SwapsResponse);
+  rpc ParseWallets(WalletsRequest) returns (WalletsResponse);
+  rpc ParseTraders(TradersRequest) returns (TradersResponse);
+  rpc ParseCandleBars(CandlesRequest) returns (CandlesResponse);
+  rpc ParseNewPairs(NewPairsRequest) returns (NewPairsResponse);
+  rpc ParseHolders(HoldersRequest) returns (HoldersResponse);
+
+  rpc ParseWalletHoldings(WalletHoldingsRequest) returns (WalletHoldingsResponse);
+  rpc ParseWalletStats(WalletStatsRequest) returns (WalletStatsResponse);
+  rpc ParseDailyProfit(DailyProfitRequest) returns (DailyProfitResponse);
+  rpc ParseWalletActivity(WalletActivityRequest) returns (WalletActivityResponse);
+  rpc GetHotWalletsInfo(HotWalletsRequest) returns (HotWalletsResponse);
+  rpc ParseTokenStats(TokenStatsRequest) returns (TokenStatsResponse);
+  rpc ParseTokenMcap(TokenMcapRequest) returns (TokenMcapResponse);
+}
+

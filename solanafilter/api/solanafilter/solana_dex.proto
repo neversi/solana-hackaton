@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package solanafilter;
+option go_package = "github.com/neversi/solana-hackaton/solanafilter/pkg/pb/solanafilter";
+
+import "solanafilter/solana_token_transfer.proto";
+import "google/type/money.proto";
+import "google/protobuf/timestamp.proto";
+
+message SolanaSwap {
+    string DexAddress = 1;
+    string UserAddress = 2;
+
+    string TokenIn = 3;
+    string TokenOut = 4;
+
+    string AmountIn = 5;
+    string AmountOut = 6;
+
+    string SymbolIn = 7;
+    string SymbolOut = 8;
+
+    google.type.Money AmountInUSD = 9;
+
+    google.type.Money AmountOutUSD = 10;
+  }
+
+message SolanaSwaps {
+  repeated SolanaSwapFilters Filters = 1;
+  int64 UserID = 2;
+  string TxHash = 3;
+  repeated SolanaSwap Swaps = 4;
+  repeated SolanaTokenTransfer Transfers = 5;
+}
+
+message SolanaSwapFilters {
+  string FilterType = 1;
+  int64 FilterId = 2; 
+  string FilterName = 3;
+}
+
+message SwapAction {
+  string wallet_address = 1;
+  string token_in = 2;
+  uint64 amount_in = 3;
+  string token_out = 4;
+  uint64 amount_out = 5;
+  uint64 price_in_units = 6;
+  uint64 price_in_nanos = 7;
+  google.protobuf.Timestamp Time = 8;
+}
+

@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package tmcron;
+option go_package = "github.com/neversi/solana-hackaton/taskmanager/pkg/pb/tmcron";
+
+message DeleteCronTaskRequest {
+    uint64 cron_task_id = 1;
+}
+
+message DeleteCronTaskResponse {
+    bool success = 1;
+}

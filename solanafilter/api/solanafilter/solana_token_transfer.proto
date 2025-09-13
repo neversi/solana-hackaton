@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package solanafilter;
+option go_package = "github.com/neversi/solana-hackaton/solanafilter/pkg/pb/solanafilter";
+
+import "google/type/money.proto";
+
+message SolanaTokenTransfer {
+    string From = 1;
+    string To = 2;
+    string Symbol = 3;
+    string Token = 4;
+    string Amount = 5;
+    google.type.Money AmountUSD = 6;
+  }
+
+message SolanaTokenTransfers {
+  repeated SolanaTokenFilters Filters = 1;
+  int64 UserID = 2;
+  string TxHash = 3;
+  repeated SolanaTokenTransfer Transfers = 4;
+}
+
+message SolanaTokenFilters {
+  string FilterType = 1;
+  int64 FilterId = 2; 
+  string FilterName = 3;
+}

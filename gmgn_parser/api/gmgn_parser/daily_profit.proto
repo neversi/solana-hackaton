@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package gmgn_parser;
+
+option go_package = "github.com/neversi/solana-hackaton/gmgn_parser/pkg/pb/gmgn_parser";
+
+message DailyProfitRequest {
+    string wallet_address = 1;
+    string period = 2; //  "1d","7d", "30d", "all"
+}
+message DailyProfitResponse {
+    int32 code = 1;
+    string reason = 2;
+    string message = 3;
+    repeated DailyProfitData data = 4;
+    DailyProfitRequest meta = 5; 
+}
+
+message DailyProfitData {
+    int64 timestamp = 1;
+    double profit = 2;
+}

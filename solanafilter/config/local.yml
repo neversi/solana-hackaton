@@ -1,0 +1,21 @@
+log_level: "DEBUG"
+
+env: "local"
+
+ethereum:
+  ethereum: "http"
+  eth_url: "https://mainnet.infura.io/v3/2c8816770272436380f9275d332f8209"
+  base_url: "https://base-mainnet.infura.io/v3/2c8816770272436380f9275d332f8209"
+  bsc_url: "https://bsc-mainnet.infura.io/v3/2c8816770272436380f9275d332f8209"
+  poller_time: 1s
+
+kafka:
+  kafka_brokers: ["localhost:9092"]
+  kafka_login: ""
+  kafka_password: ""
+  ethereum_transaction_topic: "ethereum_transactions"
+  base_transaction_topic: "base_transactions"
+  bsc_transaction_topic: "bsc_transactions"
+  client_id: "mocksender"
+  sasl_mechanism: "SCRAM-SHA-256"
+  kafka_initial_consumer_offset: -1

@@ -1,0 +1,75 @@
+syntax = "proto3";
+
+package gmgn_parser;
+
+option go_package = "github.com/neversi/solana-hackaton/gmgn_parser/pkg/pb/gmgn_parser";
+
+message TradersRequest {
+    string token = 1;
+    string orderby = 2;  // realized_profit, buy_volume_cur, sell_volume_curr, profit, realized_profit , unrealized_profit 
+    string wallet_address = 3;
+    string tag = 4; // smart_degen, renowned, fresh_wallet, dev, rat_trader, transfer_in, dex_bot, bundler
+}
+
+message TradersResponse {
+    int32 code = 1;
+    string msg = 2;
+    TradersListResponse data = 3;
+}
+
+message TradersListResponse{
+    repeated Traders traders = 1;
+}
+
+message Traders {
+    string Address = 1;
+    double Profit = 2;
+    double BuyVolumeCur = 3; // Renamed from BuyVolume
+    double SellVolumeCur = 4; // Renamed from SellVolume
+    double RealizedProfit = 5;
+    double UnrealizedProfit = 6;
+    repeated string Tags = 7;
+    string AccountAddress = 8;
+    int32 AddrType = 9;
+    double AmountCur = 10;
+    double UsdValue = 11;
+    double CostCur = 12;
+    double SellAmountCur = 13;
+    double SellAmountPercentage = 14;
+    double BuyAmountCur = 15;
+    double NetflowUsd = 16;
+    double NetflowAmount = 17;
+    int32 BuyTxCountCur = 18;
+    int32 SellTxCountCur = 19;
+    string WalletTagV2 = 20;
+    string NativeBalance = 21;
+    double Balance = 22;
+    double ProfitChange = 23;
+    double AmountPercentage = 24;
+    double UnrealizedPnl = 25;
+    double AvgCost = 26;
+    double AvgSold = 27;
+    double AccuAmount = 28;
+    double AccuCost = 29;
+    double Cost = 30;
+    double TotalCost = 31;
+    bool TransferIn = 32;
+    bool IsNew = 33;
+    bool IsSuspicious = 34;
+    int64 StartHoldingAt = 35;
+    int64 EndHoldingAt = 36;
+    int64 LastActiveTimestamp = 37;
+    NativeTransferMessage NativeTransfer = 38;
+    repeated string MakerTokenTags = 39;
+    string Name = 40;
+    string Avatar = 41;
+    string TwitterUsername = 42;
+    string TwitterName = 43;
+    int64 CreatedAt = 44;
+}
+
+message NativeTransferMessage {
+    string Name = 1;
+    string FromAddress = 2;
+    int64 Timestamp = 3;
+}

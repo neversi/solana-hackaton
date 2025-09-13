@@ -1,0 +1,74 @@
+log_level: 'DEBUG'
+
+env: 'local'
+
+postgre_sql:
+  host: 'localhost'
+  master_port: 5432
+  login: 'user'
+  login_admin: 'user'
+  password: 'admin'
+  password_admin: 'admin'
+  db: 'orders'
+  max_conns: 50
+  min_conns: 1
+  max_conn_lifetime: 1h
+  max_conn_idle_time: 30m
+  healthcheck_period: 1m
+  connect_timeout: 5s
+
+grpc:
+  billing:
+    address: 'localhost:8022'
+  wallets_sender:
+    address: 'localhost:8023'
+    
+nats:
+  host: 'localhost:4222'
+  user: 'user'
+  password: 'admin'
+  filter_ethereum_subject: 'OWL.ETH.FilterSubject_001'
+  filter_base_subject: 'OWL.BASE.FilterSubject_001'
+  filter_bsc_subject: 'OWL.BSC.FilterSubject_001'
+  filter_sol_subject: 'OWL.SOL.FilterSubject_001'
+
+  filter_ethereum_delete_subject: 'OWL.ETH.FilterSubjectDelete_001'
+  filter_ethereum_batch_delete_subject: 'OWL.ETH.FilterSubjectBatchDelete_001'
+  filter_base_delete_subject: 'OWL.BASE.FilterSubjectDelete_001'
+  filter_base_batch_delete_subject: 'OWL.BASE.FilterSubjectBatchDelete_001'
+  filter_bsc_delete_subject: 'OWL.BSC.FilterSubjectDelete_001'
+  filter_bsc_batch_delete_subject: 'OWL.BSC.FilterSubjectBatchDelete_001'
+  filter_sol_delete_subject: 'OWL.SOL.FilterSubjectDelete_001'
+  filter_sol_batch_delete_subject: 'OWL.SOL.FilterSubjectBatchDelete_001'
+
+  filter_ethereum_rule_subject: 'OWL.ETH.FilterRuleSubject_001'
+  filter_base_rule_subject: 'OWL.BASE.FilterRuleSubject_001'
+  filter_bsc_rule_subject: 'OWL.BSC.FilterRuleSubject_001'
+  filter_sol_rule_subject: 'OWL.SOL.FilterRuleSubject_001'
+
+dump:
+  workers_count: 10
+  server_sema: 5
+
+time_outs:
+  graceful_shutdown: 30s
+
+ethereum:
+  ethereum: 'http'
+  eth_url: 'https://mainnet.infura.io/v3/2c8816770272436380f9275d332f8209'
+  base_url: 'https://base-mainnet.infura.io/v3/2c8816770272436380f9275d332f8209'
+  bsc_url: 'https://bsc-mainnet.infura.io/v3/2c8816770272436380f9275d332f8209'
+  poller_time: 1s
+
+solana_cluster:
+  cluster_name: 'quicknode'
+  cluster_ws: 'wss://orbital-nameless-sanctuary.solana-mainnet.quiknode.pro/fff3cdc8e0c631163fd5022a51111a97cea0586b'
+  cluster_rps: 'https://orbital-nameless-sanctuary.solana-mainnet.quiknode.pro/fff3cdc8e0c631163fd5022a51111a97cea0586b'
+  rps: 15
+
+auth:
+  jwt_public_key_pem_base64: 'LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUE2bHVvSi9nSCtVM0p0SDY0d0x3VQpORm1Ca25QWHJGTzhaU25VbEV2cTdwK2NPckpWUVNxM1V5VzBDRHFzZWNnN0lXK2JONSsydVVybXZUL1oyNllpCkJzWDF0c3I1U2NxcXZEQXBTU0dTZ1RTajNZT0w4TWRQWENrZ2hwVnRVZUVBMTVPMjJmOHlVS1FHWENVdDdmOTYKMFpDMm9xOUE5SlM1WFlsbmw2a1JveHJaL1FvaTVsa2VKbk1RbEpOVWNkQ2c1TS91QkVxQ3FLTnRFT1hFNW0yTApHUlNhbUkvZGp3Y3J3NGpnWEtmaUJ0M0kwK0paZ0dMQWpmSFRGL3hySVFMaDdpeEtDSjV5VmVsSW4ybGEyY0hoCmJpcDkxOC9laHV2TTc4ZHF0VzEyMXJKTGJGZEZTWjF2MG5UbGwwSjJpem9JNVlWNXQybGJXWVdHZmY4TENicTAKandJREFRQUIKLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg=='
+  bot_api_key: ''
+
+secret:
+  key: 'examplekey123456'

@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+package gmgn_parser;
+
+option go_package = "github.com/neversi/solana-hackaton/gmgn_parser/pkg/pb/gmgn_parser";
+
+message WalletActivityRequest {
+    string walletAddress = 1;
+    string next = 2;
+}
+message WalletActivityResponse {
+    int32 code = 1;
+    string reason = 2;
+    string message = 3;
+    WalletActivityData data = 4;
+    WalletActivityRequest meta = 5;
+}
+
+message WalletActivityData {
+    repeated ActivityItem activities = 1;
+    string next = 2;
+}
+
+message ActivityItem {
+    string wallet = 1;
+    string chain = 2;
+    string tx_hash = 3;
+    int64 timestamp = 4;
+    string event_type = 5;
+    WalletActivityTokenInfo token = 6;
+    string token_amount = 7;
+    string quote_amount = 8;
+    string cost_usd = 9;
+    string buy_cost_usd = 10;
+    string price_usd = 11;
+    string price = 12;
+    int32 is_open_or_close = 13;
+    QuoteToken quote_token = 14;
+    string quote_address = 15;
+    string from_address = 16;
+    string to_address = 17;
+    string gas_native = 18;
+    string gas_usd = 19;
+}
+
+message WalletActivityTokenInfo {
+    string address = 1;
+    string symbol = 2;
+    string logo = 3;
+    string total_supply = 4;
+}
+
+message QuoteToken {
+    string token_address = 1;
+    string name = 2;
+    string symbol = 3;
+    int32 decimals = 4;
+    string logo = 5;
+}

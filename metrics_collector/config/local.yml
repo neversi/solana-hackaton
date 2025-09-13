@@ -1,0 +1,25 @@
+log_level: INFO
+server_port: 8080
+collection_interval: 5s
+
+clickhouse:
+  database: 'trading_service'
+  host: 'localhost'
+  password: 'admin'
+  port: 9000
+  protocol: 0
+  username: 'user'
+
+postgresql:
+  host: 'localhost'
+  port: 5432
+  database: 'wallets'
+  username: 'user'
+  password: 'admin'
+  ssl_mode: disable
+
+  max_conns: 25
+  min_conns: 1
+  max_conn_lifetime: 1h
+  max_conn_idle_time: 30m
+  connect_timeout: 5s

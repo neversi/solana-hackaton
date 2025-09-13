@@ -1,0 +1,44 @@
+log_level: 'DEBUG'
+
+env: 'local'
+
+time_outs:
+  graceful_shutdown: 30s
+
+taskmanager:
+  grpc_address: 'localhost:9053'
+  #grpc_address: 'localhost:50053'
+
+postgre_sql:
+  host: 'localhost'
+  master_port: 5432
+  login: 'user'
+  login_admin: 'admin'
+  password: 'admin'
+  password_admin: 'admin'
+  db: 'taskmanager'
+  max_conns: 50
+  min_conns: 1
+  max_conn_lifetime: 1h
+  max_conn_idle_time: 30m
+  healthcheck_period: 1m
+  connect_timeout: 5s
+
+kafka:
+  brokers: ['localhost:9092']
+  client_id: 'taskmanager_service'
+  consumer_commit: true
+  consumer_group_id: 'taskmanager'
+  consumer_return_errors: true
+  initial_consumer_offset: -1
+  consumer_worker_count: 1
+  login: ''
+  password: ''
+  sasl_mechanism: 'SCRAM-SHA-256'
+  task_status_update_topic: 'taskmanager-task-status-update'
+  task_request_topic: 'taskmanager-task-request'
+  consumer_count: 1
+
+cron:
+  dump_chunk_size: 10000
+trim_limit: 10

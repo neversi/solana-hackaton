@@ -1,0 +1,42 @@
+envsFromSecrets:
+  SENDER_KAFKA_BROKERS:
+    secretName: solana/kafka
+    secretKey: brokers
+  SENDER_KAFKA_LOGIN:
+    secretName: solana/kafka
+    secretKey: password
+  SENDER_KAFKA_PASSWORD:
+    secretName: solana/kafka
+    secretKey: user
+  SENDER_KAFKA_SASL_MECHANISM:
+    secretName: solana/kafka
+    secretKey: mechanism
+
+  # SOLANA Cluster
+  SOLANA_CLUSTER_NAME:
+    secretName: solana/rpc
+    secretKey: name
+  SOLANA_CLUSTER_WS:
+    secretName: solana/rpc
+    secretKey: ws
+  SOLANA_CLUSTER_RPC:
+    secretName: solana/rpc
+    secretKey: rpc
+
+env:
+  LOG_LEVEL: "DEBUG"
+  SOLANA_FETCHER_START_SLOT: 0
+
+  TOPIC_SLOT_GROUP: solana-slot-confirmed
+  SOLANA_FETCHER_WORKER_COUNT: 8
+
+  SENDER_KAFKA_CLIENT_ID: solanafetcher-confirmed-service
+
+  SENDER_KAFKA_SOLANA_TRANSACTION_TOPIC: solana-tx-confirmed
+  SENDER_KAFKA_SOLANA_SLOT_TOPIC: solana-slot-confirmed
+  SENDER_BSC_KAFKA_TOKEN_TOPIC: bsc-token
+  SENDER_BASE_KAFKA_TOKEN_TOPIC: base-token
+  SENDER_ETHEREUM_KAFKA_TOKEN_TOPIC: eth-token
+  SENDER_KAFKA_INITIAL_CONSUMER_OFFSET: -1
+
+  SOLANA_CLUSTER_RPS: 20

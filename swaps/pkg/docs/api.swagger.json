@@ -1,0 +1,152 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "OwLidar Swaps API",
+    "version": "0.1"
+  },
+  "tags": [
+    {
+      "name": "Swaps"
+    }
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/v1/swaps/sign": {
+      "post": {
+        "summary": "Подписать транзакцию по свапу 2-х монет",
+        "description": "Подписать транзакцию по свапу 2-х моне",
+        "operationId": "Swaps_SignSwap",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/swapsSignSwapResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/swapsSignSwapRequest"
+            }
+          }
+        ],
+        "tags": [
+          "Свапы"
+        ],
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "protobufAny": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {}
+    },
+    "rpcStatus": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    },
+    "swapsCoin": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "decimal": {
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    },
+    "swapsSignSwapRequest": {
+      "type": "object",
+      "properties": {
+        "inputCoin": {
+          "$ref": "#/definitions/swapsCoin"
+        },
+        "outputCoin": {
+          "$ref": "#/definitions/swapsCoin"
+        },
+        "amount": {
+          "type": "string"
+        },
+        "autoSlippage": {
+          "type": "boolean"
+        },
+        "slippagePercentage": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string",
+          "format": "int64"
+        },
+        "ownerAddress": {
+          "type": "string"
+        }
+      }
+    },
+    "swapsSignSwapResponse": {
+      "type": "object",
+      "properties": {
+        "signature": {
+          "type": "string"
+        },
+        "usdValue": {
+          "type": "number",
+          "format": "double"
+        },
+        "receivedAmount": {
+          "type": "string",
+          "format": "int64"
+        }
+      }
+    }
+  },
+  "securityDefinitions": {
+    "Bearer": {
+      "type": "apiKey",
+      "description": "В заголовок нужно подстваить токен авторизации с префиксом `'Bearer '`. \nНапример **Bearer eyJhbGciOiVCJ9.eyJhdXRob3JpemVkIjp0cnVlLCNTAifQ.1XdoGgVzsjmSw** ",
+      "name": "Authorization",
+      "in": "header"
+    }
+  }
+}

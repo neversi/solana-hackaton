@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package taskproducer;
+option go_package = "github.com/neversi/solana-hackaton/taskproducer/pkg/pb/taskproducer";
+
+service TaskProducer {
+    rpc Produce(ProduceRequest) returns (ProduceResponse);
+}
+
+message ProduceRequest{
+    string task_id = 1; 
+    bytes raw_json = 2;
+    RespType resp_type = 3;
+}
+
+message ProduceResponse{
+    bool ok = 1;
+}
+
+enum RespType{
+    RESP_TYPE_UNSPECIFIED = 0;
+    SwapsResponse = 1;
+    WalletsResponse = 2;
+    TradersResponse = 3;
+    CandlesResponse = 4;
+    NewPairsResponse = 5;
+    HoldersResponse = 6;
+    WalletHoldingsResponse = 7;
+    WalletStatsResponse = 8;
+    DailyProfitResponse = 9;
+    WalletActivityResponse = 10;
+    HotWalletsResponse = 11;
+}
+
+       

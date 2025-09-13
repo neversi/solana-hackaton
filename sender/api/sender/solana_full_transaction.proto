@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package sender;
+option go_package = "github.com/neversi/solana-hackaton/sender/pkg/pb/sender";
+
+import "google/protobuf/timestamp.proto";
+
+message SolanaFullTransaction {
+  google.protobuf.Timestamp Time = 1;
+  uint64 Slot = 2;
+  SolanaTxMeta Meta = 3;
+  bytes RawTx = 4;
+}
+
+message SolanaParsedFullTransaction {
+  google.protobuf.Timestamp Time = 1;
+  uint64 Slot = 2;
+  bytes RawMeta = 3;
+  bytes RawTx = 4;
+}
+
+message SolanaTxMeta {
+  repeated string LogMessages = 1;
+  repeated SolanaInnerInstruction InnerInstructions = 2;
+}
+
+message SolanaInnerInstruction {
+  int64 Index = 1;
+  repeated SolanaInstruction Instructions = 2;
+}
+
+message SolanaInstruction {
+  int64 ProgramIndex = 1;
+  repeated uint32 Accounts = 2;
+  bytes Data = 3;
+}

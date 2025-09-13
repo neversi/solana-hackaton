@@ -1,0 +1,30 @@
+log_level: "DEBUG"
+
+env: "local"
+
+ethereum:
+  ethereum: "http"
+  eth_url: "https://mainnet.infura.io/v3/2c8816770272436380f9275d332f8209"
+  base_url: "https://base-mainnet.infura.io/v3/2c8816770272436380f9275d332f8209"
+  bsc_url: "https://bsc-mainnet.infura.io/v3/2c8816770272436380f9275d332f8209"
+  poller_time: 1500ms
+  cache_delay: 1m
+  worker_count: 100
+
+kafka:
+  kafka_brokers: ["localhost:9092"]
+  kafka_login: ""
+  kafka_password: ""
+  ethereum_transaction_topic: "ethereum_transactions"
+  base_transaction_topic: "base_transactions"
+  bsc_transaction_topic: "bsc_transactions"
+  solana_slot_topic: "solana-slot"
+  solana_transaction_topic: "solana-tx"
+  client_id: "mocksender"
+  sasl_mechanism: "SCRAM-SHA-256"
+  kafka_initial_consumer_offset: -1
+
+solana_cluster:
+  cluser_name: quicknode
+  cluster_ws: wss://orbital-nameless-sanctuary.solana-mainnet.quiknode.pro/fff3cdc8e0c631163fd5022a51111a97cea0586b
+  cluster_rpc: https://orbital-nameless-sanctuary.solana-mainnet.quiknode.pro/fff3cdc8e0c631163fd5022a51111a97cea0586b

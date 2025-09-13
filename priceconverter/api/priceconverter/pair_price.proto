@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package priceconverter;
+option go_package = "github.com/neversi/solana-hackaton/priceconverter/pkg/pb/priceconverter";
+
+message GetSolanaPairPriceInfoRequest {
+  Token token_from = 1;
+  Token token_to = 2;
+  string token_amount = 3;
+  bool is_from = 4;
+}
+
+message GetSolanaPairPriceInfoResponse {
+  string token_amount_from = 1;
+  string token_amount_to = 2;
+  string usdt_price_from = 3;
+  string usdt_price_to = 4;
+}
+
+message GetSolanaPairPriceInfoUSDRequest {
+  Token token_from = 1;
+  Token token_to = 2;
+  string usd_amount = 3;
+  bool is_from = 4;
+}
+
+message Token {
+  string address = 1;
+  uint32 decimal = 2;
+}

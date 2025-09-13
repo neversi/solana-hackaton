@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package contractstorage;
+option go_package = "github.com/neversi/solana-hackaton/contractstorage/pkg/pb/contractstorage";
+
+message Filter {
+  int64 filter_id = 1;
+  string blockchain_symbol = 2;
+  string address = 3;
+}

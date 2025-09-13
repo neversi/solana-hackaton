@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package contractstorage;
+option go_package = "github.com/neversi/solana-hackaton/contractstorage/pkg/pb/contractstorage";
+
+
+message ListDEXRequest {
+  string blockchain_symbol = 1;
+}
+
+message ListDEXResponse {
+    repeated DEXInfo dexes = 1;
+}
+
+message DEXInfo {
+    string name = 1;
+    string text = 2;
+    string address = 3;
+}

@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package priceconverter;
+option go_package = "github.com/neversi/solana-hackaton/priceconverter/pkg/pb/priceconverter";
+
+import "google/api/annotations.proto";
+import "protoc-gen-openapiv2/options/annotations.proto";
+
+import "priceconverter/get_token_amount.proto";
+import "priceconverter/get_usd_amount.proto";
+import "priceconverter/get_token_price.proto";
+import "priceconverter/pair_price.proto";
+
+option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_swagger) = {
+  info: {
+    title: "OwLidar Swaps API"
+    version: "0.1"
+  }
+  consumes: "application/json"
+  produces: "application/json"
+};
+
+service PriceConverter {
+  rpc GetTokenPrice (GetTokenPriceRequest) returns (GetTokenPriceResponse);
+  rpc GetUSDAmount (GetUSDAmountRequest) returns (GetUSDAmountResponse);
+  rpc GetTokenAmount (GetTokenAmountRequest) returns (GetTokenAmountResponse);
+
+  rpc GetSolanaPairPriceInfo(GetSolanaPairPriceInfoRequest) returns (GetSolanaPairPriceInfoResponse) {
+    option (google.api.http) = {
+      post: "/v1/converter/tokens/pair";
+      body:"*"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Конвертация 2-х токенов по их количеству";
+      description: "Конвертация 2-х токенов по их количеству";
+      tags: "Конвертация";
+    };
+  }
+  rpc GetSolanaPairPriceInfoUSD(GetSolanaPairPriceInfoUSDRequest) returns (GetSolanaPairPriceInfoResponse) {
+    option (google.api.http) = {
+      post: "/v1/converter/tokens/pair/usd";
+      body:"*"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Конвертация 2-х токенов по цене";
+      description: "Конвертация 2-х токенов по цене";
+      tags: "Конвертация";
+    };
+  }
+}

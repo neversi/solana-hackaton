@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package gmgn_parser;
+option go_package = "github.com/neversi/solana-hackaton/gmgn_parser/pkg/pb/gmgn_parser";
+
+message HoldersRequest{
+  string order_by = 1;
+  string direction = 2;
+  string wallet_address = 3;
+  string tag = 4;
+  bool following = 5;
+  string token_address = 6;
+}
+
+message HoldersResponse{
+  int32 code = 1;
+  string msg = 2;
+  HoldersResponseData data = 3;
+}
+
+message HoldersResponseData{
+  repeated HoldersResponseDataContent content = 1;
+}
+
+message HoldersResponseDataContent{
+  string address = 1;
+  string account_address = 2;
+  int32 addr_type = 3;
+  double amount_cur = 4;
+  double usd_value = 5;
+  double cost_cur = 6;
+  double sell_amount_cur = 7;
+  int32 sell_amount_percentage = 8;
+  double sell_volume_cur = 9;
+  double buy_volume_cur = 10;
+  double buy_amount_cur = 11;
+  int32 netflow_usd = 12;
+  double netflow_amount = 13;
+  double buy_tx_count_cur = 14;
+  double sell_tx_count_cur = 15;
+  string wallet_tag_v2 = 16;
+  string active_between = 17;
+}

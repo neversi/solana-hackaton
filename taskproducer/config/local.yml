@@ -1,0 +1,12 @@
+log_level: "DEBUG"
+env: "local"
+
+kafka:
+  kafka_brokers: ['localhost:9092']
+  client_id: 'taksproducer_service' 
+  consumer_group: 'gmgn_parser'
+  consumer_worker_count: 1
+  kafka_login: ''
+  kafka_password: ''
+  sasl_mechanism: 'SCRAM-SHA-256'
+  task_response_topic: "wallets_sender_task_response"

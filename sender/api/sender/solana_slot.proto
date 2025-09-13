@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package sender;
+option go_package = "github.com/neversi/solana-hackaton/sender/pkg/pb/sender";
+
+import "google/protobuf/timestamp.proto";
+
+message SolanaSlot {
+  google.protobuf.Timestamp Time = 1;
+  uint64 Slot = 2;
+}

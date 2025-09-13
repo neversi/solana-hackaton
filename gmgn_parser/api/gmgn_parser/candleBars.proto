@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package gmgn_parser;
+
+option go_package = "github.com/neversi/solana-hackaton/gmgn_parser/pkg/pb/gmgn_parser";
+
+message CandlesRequest {
+    string token = 1;
+    int32 samplecount = 2; // Number of candles to fetch
+    string resolution = 3; // e.g., "1m", "5m", "1h", "1d"
+    string name = 4; // e.g., "BTCUSDT"
+}
+message CandlesResponse {
+    int32 code = 1;
+    string msg = 2;
+    CandlesListResponse data = 3;
+    string token = 4;
+    int32 samplecount = 5; // Number of candles fetched
+    string resolution = 6; // e.g., "1m", "5m", "1h", "1d"
+    string name = 7; // e.g., "BTCUSDT"
+}
+
+message CandlesListResponse {
+    repeated Candle candles = 1;
+}
+message Candle {
+    string timestamp = 2; // 
+    string open = 3; //
+    string high = 4; // Highest price
+    string low = 5; // Lowest price
+    string close = 6; // Closing price
+    string volume = 7; // Volume traded during the period
+}

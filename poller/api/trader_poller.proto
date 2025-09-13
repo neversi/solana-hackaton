@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package trade_poller;
+option go_package = "github.com/neversi/solana-hackaton/poller/pkg/pb/poller";
+
+
+enum TraderWalletStatus {
+  TRADE_WALLET_STATUS_UNKNOWN = 0;
+  TRADE_WALLET_STATUS_DEPOSIT = 1;
+  TRADE_WALLET_STATUS_ACTIVE = 2;
+  TRADE_WALLET_STATUS_BAN = 3;
+  TRADE_WALLET_STATUS_CLOSE = 4;
+}
+
+message UpdateTradeAccount {
+  uint64 deposit_amount = 1;
+  uint32 decimals = 2;
+  string public_address = 3;
+  TraderWalletStatus status = 4;
+}

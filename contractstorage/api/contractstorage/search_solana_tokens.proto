@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package contractstorage;
+option go_package = "github.com/neversi/solana-hackaton/contractstorage/pkg/pb/contractstorage";
+
+message SearchSolanaTokensRequest {
+  oneof search_by {
+    string address = 1;  // Поиск по адресу - возвращает 1 токен
+    string name = 2;     // Поиск по имени - возвращает все токены с таким именем
+  }
+}
+
+message SearchSolanaTokensResponse {
+  repeated SolanaToken tokens = 1;
+  uint32 total_count = 2;
+}
+
+message SolanaToken {
+  string address = 1;
+  string name = 2;
+  string symbol = 3;
+  uint32 decimals = 4;
+  string image_url = 5;
+  bool from_cache = 6;
+}

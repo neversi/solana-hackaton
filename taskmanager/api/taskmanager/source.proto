@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package taskmanager;
+option go_package = "github.com/neversi/solana-hackaton/taskmanager/pkg/pb/taskmanager";
+
+enum Source {
+  SOURCE_GMGN = 0;
+  SOURCE_DEX_SCREENER = 1;
+}

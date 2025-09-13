@@ -1,0 +1,64 @@
+envsFromSecrets:
+  # pg
+  SWAPS_POSTGRESQL_HOST:
+    secretName: userfilter/postgres
+    secretKey: host
+  SWAPS_POSTGRESQL_USER:
+    secretName: userfilter/postgres
+    secretKey: user
+  SWAPS_POSTGRESQL_USER_ADMIN:
+    secretName: userfilter/postgres
+    secretKey: user
+  SWAPS_POSTGRESQL_PASSWORD:
+    secretName: userfilter/postgres
+    secretKey: password
+  SWAPS_POSTGRESQL_PASSWORD_ADMIN:
+    secretName: userfilter/postgres
+    secretKey: password
+  # Solana
+  SWAPS_SOLANA_RPC_URL:
+    secretName: swaps/solana
+    secretKey: clusterrpc
+  # Keys
+  JWT_PUBLIC_KEY_PEM_BASE64:
+    secretName: userfilter/auth
+    secretKey: jwtpublickeybase64
+  BOT_API_KEY:
+    secretName: userfilter/telegram
+    secretKey: api
+  SWAPS_KEY:
+    secretName: userfilter/swaps
+    secretKey: key
+
+env:
+  # Scratch config
+  SCRATCH_APP_NAME: swaps
+  SCRATCH_APP_VERSION: 0.1
+  SCRATCH_SENTRY_DNS:
+
+  SCRATCH_BATCH_TIMEOUT: 1s
+
+  # Log Level
+  SWAPS_LOG_LEVEL: DEBUG
+
+  # Postgres
+  SWAPS_POSTGRESQL_MASTER_PORT: 5432
+  SWAPS_POSTGRESQL_DBNAME: userfilter
+  SWAPS_POSTGRESQL_MAX_CONNS: 50
+  SWAPS_POSTGRESQL_MIN_CONNS: 1
+  SWAPS_POSTGRESQL_MAX_CONN_LIFETIME: 1h
+  SWAPS_POSTGRESQL_MAX_CONN_IDLE_TIME: 30m
+  SWAPS_POSTGRESQL_HEALTHCHECK_PERIOD: 1m
+  SWAPS_POSTGRESQL_CONNECT_TIMEOUT: 5s
+
+  # Jupiter
+  SWAPS_TIMEOUT: 10s
+  SWAPS_BASE_QUOTE_URL: "https://quote-api.jup.ag/v6/quote"
+  SWAPS_BASE_SWAP_URL: "https://lite-api.jup.ag/swap/v1/swap"
+
+  # Fee
+  SWAPS_FEE_ACCOUNT: "5qyWgy2rkRWYLtwYm1jSkv5MM3xLmNho4FXmvdRhPCL1"
+  SWAPS_FEE_PERCENT: "0.01"
+
+  # Timeouts
+  SWAPS_TIME_OUTS_GRACEFUL_SHUTDOWN: 30s

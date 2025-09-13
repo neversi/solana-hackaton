@@ -1,0 +1,49 @@
+log_level: "DEBUG"
+
+env: "local"
+
+redis:
+  host: "localhost"
+  port: 6379
+  password: "cryptoowl"
+  db: 0
+  pool_size: 10
+  low_execution_time: "100ms"
+  max_retries: 3
+  min_retry_backoff: "8ms"
+  max_retry_backoff: "500ms"
+  dial_timeout: "5s"
+  read_timeout: "3s"
+  write_timeout: "3s"
+  erc_price_cache_duration: 10m
+
+
+kafka:
+  kafka_brokers: ["localhost:9092"]
+  client_id: "price-converter"
+  consumer_batch_size: 1
+  consumer_batch_timeout: 1s
+  consumer_commit: true
+  consumer_count: 5
+  consumer_group_id: "service"
+  consumer_return_errors: true
+  kafka_initial_consumer_offset: -1
+  kafka_login: ""
+  kafka_password: ""
+  sasl_mechanism: "SCRAM-SHA-256"
+  solana_pools_topic: "pool_topics"
+  max_processing_time: 10s
+
+ethereum:
+  ethereum: "http"
+  eth_url: "https://mainnet.infura.io/v3/2c8816770272436380f9275d332f8209"
+  poller_time: 1s
+
+time_outs:
+  graceful_shutdown: 30s
+
+price_converter:
+
+moralis_client:
+  timeout: 20s
+  api_key: ""

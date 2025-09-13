@@ -1,0 +1,45 @@
+envsFromSecrets:
+  SENDER_KAFKA_BROKERS:
+    secretName: solana/kafka
+    secretKey: brokers
+  SENDER_KAFKA_LOGIN:
+    secretName: solana/kafka
+    secretKey: password
+  SENDER_KAFKA_PASSWORD:
+    secretName: solana/kafka
+    secretKey: user
+  SENDER_KAFKA_SASL_MECHANISM:
+    secretName: solana/kafka
+    secretKey: mechanism
+    
+  # SOLANA Cluster
+  SOLANA_CLUSTER_NAME:
+    secretName: solana/rpc
+    secretKey: name
+  SOLANA_CLUSTER_WS:
+    secretName: solana/rpc
+    secretKey: ws
+  SOLANA_CLUSTER_RPC:
+    secretName: solana/rpc
+    secretKey: rpc
+
+  # Redis
+  REDIS_ADDRESS:
+    secretName: solana/redis
+    secretKey: address
+  REDIS_PASSWORD:
+    secretName: solana/redis
+    secretKey: password
+  REDIS_DB:
+    secretName: solana/redis
+    secretKey: db
+
+
+env:
+  LOG_LEVEL: "INFO"
+  SOLANA_SLOT_START_FROM: 0
+  SOLANA_SLOT_LEADER_KEY: solana.slot.le
+  SOLANA_SLOT_COMMITED_SLOT_KEY: solana.slot.commited
+  SOLANA_SLOT_COMMITMENT_TYPE: confirmed
+
+  SOLANA_CLUSTER_RPS: 3

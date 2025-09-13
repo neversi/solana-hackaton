@@ -1,0 +1,41 @@
+log_level: "DEBUG"
+
+env: "local"
+
+postgre_sql:
+  host: "localhost"
+  master_port: 5432
+  login: "user"
+  login_admin: "user"
+  password: "admin"
+  password_admin: "admin"
+  db: "userfilter"
+  max_conns: 50
+  min_conns: 1
+  max_conn_lifetime: 1h
+  max_conn_idle_time: 30m
+  healthcheck_period: 1m
+  connect_timeout: 5s
+
+time_outs:
+  graceful_shutdown: 30s
+
+jupiter:
+  time_out: 10s
+  quote_url: "https://quote-api.jup.ag/v6/quote"
+  swap_url: "https://lite-api.jup.ag/swap/v1/swap"
+
+
+solana:
+  rpc_url: "https://go.getblock.us/34be6df7dd53454d91ba1f602a4c3a1b"
+
+auth:
+  jwt_public_key_pem_base64: "LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUE2bHVvSi9nSCtVM0p0SDY0d0x3VQpORm1Ca25QWHJGTzhaU25VbEV2cTdwK2NPckpWUVNxM1V5VzBDRHFzZWNnN0lXK2JONSsydVVybXZUL1oyNllpCkJzWDF0c3I1U2NxcXZEQXBTU0dTZ1RTajNZT0w4TWRQWENrZ2hwVnRVZUVBMTVPMjJmOHlVS1FHWENVdDdmOTYKMFpDMm9xOUE5SlM1WFlsbmw2a1JveHJaL1FvaTVsa2VKbk1RbEpOVWNkQ2c1TS91QkVxQ3FLTnRFT1hFNW0yTApHUlNhbUkvZGp3Y3J3NGpnWEtmaUJ0M0kwK0paZ0dMQWpmSFRGL3hySVFMaDdpeEtDSjV5VmVsSW4ybGEyY0hoCmJpcDkxOC9laHV2TTc4ZHF0VzEyMXJKTGJGZEZTWjF2MG5UbGwwSjJpem9JNVlWNXQybGJXWVdHZmY4TENicTAKandJREFRQUIKLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg=="
+  bot_api_key: ""
+
+secret:
+  key: "examplekey123456"
+
+fee:
+  fee_account: "5qyWgy2rkRWYLtwYm1jSkv5MM3xLmNho4FXmvdRhPCL1"
+  fee_percent: "0.01" # 0.01 = 1%, 1 = 100%

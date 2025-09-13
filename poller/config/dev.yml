@@ -1,0 +1,50 @@
+log_level: "DEBUG"
+
+env: "local"
+
+filter_type: "transfer"
+
+nats:
+  host: "localhost:4222"
+  user: "user"
+  password: "admin"
+  filter_subject: "OWL.SOL.FilterSubject_001"
+  filter_delete_subject: "OWL.SOL.FilterSubjectDelete_001"
+  filter_batch_delete_subject: "OWL.SOL.FilterSubjectBatchDelete_001"
+  filter_rule_subject: "OWL.SOL.FilterRuleSubject_001"
+
+redis:
+  address: "localhost:6379"
+  password: "cryptoowl"
+  db: 1
+
+  # pool_size: 10
+  # low_execution_time: "100ms"
+  # max_retries: 3
+  # min_retry_backoff: "8ms"
+  # max_retry_backoff: "500ms"
+  # dial_timeout: "5s"
+  # read_timeout: "3s"
+  # write_timeout: "3s"
+
+
+kafka:
+  kafka_brokers: ["localhost:9092"]
+  kafka_login: ""
+  kafka_password: ""
+  ethereum_transaction_topic: "ethereum_transactions"
+  base_transaction_topic: "base_transactions"
+  bsc_transaction_topic: "bsc_transactions"
+  solana_slot_topic: "solana-slot"
+  solana_transaction_topic: "solana-tx"
+  solana_dex_topic: "solana_parsed_dex"
+  solana_token_topic: "solana_parsed_coin"
+  solana_transfer_topic: "solana_parsed_wallet"
+  client_id: "mocksender"
+  sasl_mechanism: "SCRAM-SHA-256"
+  kafka_initial_consumer_offset: -1
+
+solana_cluster:
+  cluser_name: quicknode
+  cluster_ws: wss://orbital-nameless-sanctuary.solana-mainnet.quiknode.pro/fff3cdc8e0c631163fd5022a51111a97cea0586b
+  cluster_rpc: https://orbital-nameless-sanctuary.solana-mainnet.quiknode.pro/fff3cdc8e0c631163fd5022a51111a97cea0586b

@@ -1,0 +1,68 @@
+syntax = "proto3";
+
+package gmgn_parser;
+option go_package = "github.com/neversi/solana-hackaton/gmgn_parser/pkg/pb/gmgn_parser";
+
+message WalletHoldingsRequest{
+  string order_by = 1; //realized_profit, unrealized_profit, total_profit, usd_value, history_bought_cost, history_sold_income
+  string direction = 2; //asc, desc
+  string wallet_address = 3;
+  string next = 4;
+}
+
+
+message WalletHoldingsResponse{
+  int32 code = 1;
+  string reason = 2;
+  string message = 3;
+  WalletHoldingsData data = 4;
+  WalletHoldingsRequest meta = 5;
+}
+
+message WalletHoldingsData{
+  repeated WalletHolding holdings = 1;
+  string next = 2;
+}
+
+message TokenInfo{
+  string address = 1;
+  string token_address = 2;
+  string symbol = 3;
+  string name = 4;
+  int32 decimals = 5;
+  string logo = 6;
+  string price_change_6h = 7;
+  bool is_show_alert = 8;
+  bool is_honeypot = 9;
+}
+
+message WalletHolding{
+  TokenInfo token = 1;
+  string balance = 2;
+  string usd_value = 3;
+  string realized_profit_30d = 4;
+  string realized_profit = 5;
+  string realized_pnl = 6;
+  string realized_pnl_30d = 7;
+  string unrealized_profit = 8;
+  string unrealized_pnl = 9;
+  string total_profit = 10;
+  string total_profit_pnl = 11;
+  string avg_cost = 12;
+  string avg_sold = 13;
+  int32 buy_30d = 14;
+  int32 sell_30d = 15;
+  int32 sells = 16;
+  string price = 17;
+  string cost = 18;
+  string position_percent = 19;
+  int64 last_active_timestamp = 20;
+  string history_sold_income = 21;
+  string history_bought_cost = 22;
+  int64 start_holding_at = 23;
+  int64 end_holding_at = 24;
+  string liquidity = 25;
+  string total_supply = 26;
+  repeated string wallet_token_tags = 27;
+  int64 last_block = 28;
+}

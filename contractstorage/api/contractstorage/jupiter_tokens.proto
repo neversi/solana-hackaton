@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package contractstorage;
+option go_package = "github.com/neversi/solana-hackaton/contractstorage/pkg/pb/contractstorage";
+
+message GetJupiterTokensRequest {
+  bool fetch_full_info = 1; // Если true - получает полные данные для новых токенов
+  int32 page = 2;           // Номер страницы (начиная с 1), по умолчанию 1
+  int32 page_size = 3;      // Размер страницы (по умолчанию 1000, макс 5000)
+}
+
+message GetJupiterTokensResponse {
+  repeated JupiterToken tokens = 1;
+  uint32 total_count = 2;
+  uint32 new_tokens_count = 3; // Количество новых токенов, добавленных в кеш
+  int32 current_page = 4;      // Текущая страница
+  int32 total_pages = 5;       // Общее количество страниц
+  int32 page_size = 6;         // Размер страницы
+}
+
+message JupiterToken {
+  string address = 1;
+  string name = 2;     // Заполняется если fetch_full_info = true
+  string symbol = 3;   // Заполняется если fetch_full_info = true  
+  uint32 decimals = 4; // Заполняется если fetch_full_info = true
+  string image_url = 5; // Заполняется если fetch_full_info = true
+  bool is_new = 6;     // true если токен новый (добавлен в этом запросе)
+}

@@ -1,0 +1,26 @@
+
+syntax = "proto3";
+
+package swaps;
+option go_package = "github.com/neversi/solana-hackaton/swaps/pkg/pb/swaps";
+
+message SignSwapRequest {
+  Coin input_coin = 1;
+  Coin output_coin = 2;
+  string amount = 3;
+  bool auto_slippage = 4;
+  string slippage_percentage = 5;
+  int64 user_id = 6;
+  string owner_address = 7;
+}
+
+message Coin {
+  string address = 1;
+  uint32 decimal = 2;
+}
+
+message SignSwapResponse {
+  string signature = 1;
+  double usd_value = 2;
+  int64 received_amount = 3;
+}

@@ -1,0 +1,83 @@
+envsFromSecrets:
+  SOLANAFILTER_KAFKA_BROKERS:
+    secretName: solana/kafka
+    secretKey: brokers
+  SOLANAFILTER_KAFKA_LOGIN:
+    secretName: solana/kafka
+    secretKey: password
+  SOLANAFILTER_KAFKA_PASSWORD:
+    secretName: solana/kafka
+    secretKey: user
+  SOLANAFILTER_KAFKA_SASL_MECHANISM:
+    secretName: solana/kafka
+    secretKey: mechanism
+    
+  # SOLANA Cluster
+  SOLANA_CLUSTER_NAME:
+    secretName: solana/rpc
+    secretKey: name
+  SOLANA_CLUSTER_WS:
+    secretName: solana/rpc
+    secretKey: ws
+  SOLANA_CLUSTER_RPC:
+    secretName: solana/rpc
+    secretKey: rpc
+
+  # Redis
+  REDIS_ADDRESS:
+    secretName: solana/redis
+    secretKey: address
+  REDIS_PASSWORD:
+    secretName: solana/redis
+    secretKey: password
+  REDIS_DB:
+    secretName: solana/redis
+    secretKey: db
+
+ # Nats
+  SOLANAFILTER_NATS_HOST:
+    secretName: userfilter/nats
+    secretKey: host
+  SOLANAFILTER_NATS_PASSWORD:
+    secretName: userfilter/nats
+    secretKey: password
+  SOLANAFILTER_NATS_USER:
+    secretName: userfilter/nats
+    secretKey: user
+
+env:
+  LOG_LEVEL: "DEBUG"
+  SOLANAFILTER_FILTER_WORKERS_COUNT: 16
+
+  SOLANAFILTER_NATS_FILTER_CREATE_SUBJECT: OWL.SOL.FilterSubject_001
+  SOLANAFILTER_NATS_FILTER_DELETE_SUBJECT: OWL.SOL.FilterSubjectDelete_001
+  SOLANAFILTER_NATS_FILTER_RULE_SUBJECT: OWL.SOL.FilterRuleSubject_001
+
+  TX_TOPIC_GROUP: raydium_pool_consumer_group
+
+  SOLANAFILTER_KAFKA_CLIENT_ID: raydium_pools
+  SOLANAFILTER_KAFKA_ETHEREUM_DEX_TOPIC: ethereum_parsed_dex
+  SOLANAFILTER_KAFKA_ETHEREUM_COIN_TOPIC: ethereum_parsed_coin
+  SOLANAFILTER_KAFKA_ETHEREUM_WALLET_TOPIC: ethereum_parsed_wallet
+  SOLANAFILTER_KAFKA_SOLANA_COIN_TOPIC: solana_parsed_coin
+  SOLANAFILTER_KAFKA_SOLANA_WALLET_TOPIC: solana_parsed_wallet
+  SOLANAFILTER_KAFKA_SOLANA_DEX_TOPIC: solana_parsed_dex
+  SOLANAFILTER_KAFKA_SOLANA_TRANSACTION_TOPIC: solana-tx-finalized
+  SOLANAFILTER_KAFKA_BINANCE_TOPIC: binance_raw_transactions
+  SOLANAFILTER_KAFKA_BASE_TOPIC: base_raw_transactions
+  SOLANAFILTER_KAFKA_BITCOIN_TOPIC: bitcoin_raw_transactions
+  SOLANAFILTER_KAFKA_INITIAL_CONSUMER_OFFSET: -2
+  SOLANAFILTER_KAFKA_MAX_PROCESSING_TIME: 60s
+
+  SOLANAFILTER_KAFKA_SOLANA_TRANSACTION_BATCH_SIZE: 1000
+
+  SOLANA_CLUSTER_RPS: 12
+
+  SOLANAFILTER_DUMP_ATTEMPTS: 5
+  SOLANAFILTER_DUMP_RETRY_INTERVAL: 5s
+  SOLANAFILTER_DUMP_CONNECTION_URL: userfilter:9049
+
+  SOLANAFILTER_ACCOUNT_MANAGER_ADDRESS: accountmanager:9049
+
+  # PRICE CONVERTOR
+  SOLANAFILTER_PRICE_CONVERTOR_CONNECTION_URL: priceconverter:9049

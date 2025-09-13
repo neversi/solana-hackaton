@@ -1,0 +1,49 @@
+log_level: 'DEBUG'
+
+env: 'local'
+
+time_outs:
+  graceful_shutdown: 30s
+
+gmgn_parser:
+  worker_pool_size: 64
+  wallet_activity_enabled: true
+  wallet_stats_enabled: true
+  wallet_holdings_enabled: true
+  pairs_enabled: true
+  traders_enabled: true
+  swaps_enabled: true
+  wallets_enabled: true
+  candles_enabled: true
+  holders_enabled: true
+  daily_profits_enabled: true
+  hot_wallet_enabled: true
+  token_stats_enabled: true
+  token_mcap_enabled: true
+
+kafka:
+  kafka_brokers: ['localhost:9092']
+  client_id: 'parsing_service' #мб тут не название сервиса а название папки должго быть
+  consumer_group: 'gmgn_parser'
+  consumer_worker_count: 8
+  kafka_login: ''
+  kafka_password: ''
+  sasl_mechanism: 'SCRAM-SHA-256'
+  task_request_topic: 'taskmanager-task-request'
+  task_status_topic: 'taskmanager-task-status-update'
+# переспросить насчет структуры файлов норм или нет
+
+postgresql:
+  host: 'localhost'
+  master_port: 5432
+  login: 'user'
+  login_admin: 'user'
+  password: 'admin'
+  password_admin: 'admin'
+  db: 'gmgn_parser'
+  max_conns: 50
+  min_conns: 1
+  max_conn_lifetime: 1h
+  max_conn_idle_time: 30m
+  healthcheck_period: 1m
+  connect_timeout: 5s

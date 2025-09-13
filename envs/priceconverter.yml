@@ -1,0 +1,67 @@
+envsFromSecrets:
+  PRICE_CONVERTER_MORALIS_CLIENT_API_KEY:
+    secretName: priceconverter/moralis
+    secretKey: client-api-key
+  PRICE_CONVERTER_CONTRACT_MANAGER_ETH_URL:
+    secretName: priceconverter/infura
+    secretKey: eth-url
+  PRICE_CONVERTER_REDIS_HOST:
+    secretName: contractstorage/redis
+    secretKey: host
+  PRICE_CONVERTER_REDIS_PASSWORD:
+    secretName: contractstorage/redis
+    secretKey: password
+  PRICE_CONVERTER_REDIS_DB:
+    secretName: priceconverter/redis
+    secretKey: db
+  PRICE_CONVERTER_KAFKA_BROKERS:
+    secretName: priceconverter/kafka
+    secretKey: host
+  PRICE_CONVERTER_KAFKA_LOGIN:
+    secretName: priceconverter/kafka
+    secretKey: user
+  PRICE_CONVERTER_KAFKA_PASSWORD:
+    secretName: priceconverter/kafka
+    secretKey: password
+
+env:
+  # Scratch config
+  SCRATCH_APP_NAME: "priceconverter"
+  SCRATCH_APP_VERSION: "0.1"
+  SCRATCH_SENTRY_DNS: ""
+  SCRATCH_BATCH_TIMEOUT: "1s"
+
+  # App config
+  PRICE_CONVERTER_LOG_LEVEL: "debug"
+  PRICE_CONVERTER_ENV: "local"
+
+  # Moralis api client config
+  PRICE_CONVERTER_MORALIS_CLIENT_TIMEOUT: "20s"
+
+  # Ethereum config
+  PRICE_CONVERTER_CONNECTION_TYPE: "http"
+  PRICE_CONVERTER_POLLER_TIME: "1s"
+
+  # Redis config
+  PRICE_CONVERTER_REDIS_PORT: "6379"
+  PRICE_CONVERTER_STORAGE_REDIS_DB: "0"
+  PRICE_CONVERTER_REDIS_POOL_SIZE: "10"
+  PRICE_CONVERTER_REDIS_LOW_EXECATION_TIME: "100ms"
+  PRICE_CONVERTER_REDIS_MAX_RETIES: "3"
+  PRICE_CONVERTER_REDIS_MIN_RETRY_BACKOFF: "8ms"
+  PRICE_CONVERTER_REDIS_MAX_RETRY_BACKOFF: "500ms"
+  PRICE_CONVERTER_REDIS_DIAL_TIMEOUT: "5s"
+  PRICE_CONVERTER_REDIS_READ_TIMEOUT: "60s"
+  PRICE_CONVERTER_REDIS_WRITE_TIMEOUT: "3s"
+  PRICE_CONVERTER_REDIS_ERC_PRICE_DURATION: "10m"
+
+  # Graceful config
+  PRICE_CONVERTER_TIME_OUTS_GRACEFUL_SHUTDOWN: "30s"
+
+  # Kafka config
+  PRICE_CONVERTER_KAFKA_CLIENT_ID: "priceconverter"
+  PRICE_CONVERTER_KAFKA_CONSUMER_GROUP: "priceconverter-pools"
+  PRICE_CONVERTER_KAFKA_SASL_MECHANISM: "SCRAM-SHA-256"
+  PRICE_CONVERTER_KAFKA_SOLANA_POOLS_TOPIC: "solana_pools_info"
+  PRICE_CONVERTER_KAFKA_INITIAL_CONSUMER_OFFSET: "-2"
+  PRICE_CONVERTER_KAFKA_MAX_PROCESSING_TIME: "60s"

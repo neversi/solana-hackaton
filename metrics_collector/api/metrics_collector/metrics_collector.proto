@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package metrics_collector;
+option go_package = "github.com/neversi/solana-hackaton/metrics_collector/pkg/pb/metrics_collector";
+
+service MetricsCollector {
+  rpc GetMetrics(MetricsRequest) returns (MetricsResponse); 
+}
+
+message MetricsRequest {
+}
+
+message MetricsResponse {
+  repeated Metric metrics = 1;
+  int64 timestamp = 2;
+}
+
+message Metric {
+  string name = 1;
+  double value = 2;
+  string table = 3;  
+}

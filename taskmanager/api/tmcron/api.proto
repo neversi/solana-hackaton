@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package tmcron;
+option go_package = "github.com/neversi/solana-hackaton/taskmanager/pkg/pb/tmcron";
+
+import "tmcron/create_cron_task.proto";
+import "tmcron/update_cron_task_request.proto";
+import "tmcron/get_cron_task_request.proto";
+import "tmcron/cron_task_response.proto";
+import "tmcron/delete_cron_task.proto";
+
+service CronTaskService {
+    rpc CreateCronTask(CreateCronTaskRequest) returns (CreateCronTaskResponse);
+
+    rpc UpdateCronTask(UpdateCronTaskRequest) returns (UpdateCronTaskResponse);
+
+    rpc GetCronTask(GetCronTaskRequest) returns (CronTaskResponse);
+
+    rpc DeleteCronTask(DeleteCronTaskRequest) returns (DeleteCronTaskResponse);
+}

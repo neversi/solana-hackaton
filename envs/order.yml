@@ -1,0 +1,171 @@
+envsFromSecrets:
+  # pg
+  ORDER_POSTGRESQL_HOST:
+    secretName: userfilter/postgres
+    secretKey: host
+  ORDER_POSTGRESQL_USER:
+    secretName: userfilter/postgres
+    secretKey: user
+  ORDER_POSTGRESQL_USER_ADMIN:
+    secretName: userfilter/postgres
+    secretKey: user
+  ORDER_POSTGRESQL_PASSWORD:
+    secretName: userfilter/postgres
+    secretKey: password
+  ORDER_POSTGRESQL_PASSWORD_ADMIN:
+    secretName: userfilter/postgres
+    secretKey: password
+  # nats
+  ORDER_NATS_HOST:
+    secretName: userfilter/nats
+    secretKey: host
+  ORDER_NATS_PASSWORD:
+    secretName: userfilter/nats
+    secretKey: password
+  ORDER_NATS_USER:
+    secretName: userfilter/nats
+    secretKey: user
+  # eth
+  ORDER_CONTRACT_MANAGER_ETH_URL:
+    secretName: userfilter/ethereum
+    secretKey: ethurl
+  ORDER_CONTRACT_MANAGER_BASE_URL:
+    secretName: userfilter/ethereum
+    secretKey: baseurl
+  ORDER_CONTRACT_MANAGER_BSC_URL:
+    secretName: userfilter/ethereum
+    secretKey: bscurl
+  TELEGRAM_BOT_TELEGRAM_API_KEY:
+    secretName: userfilter/telegram
+    secretKey: api
+  TELEGRAM_BOT_ADMIN_GROUP_ID:
+    secretName: userfilter/telegramadmin
+    secretKey: groupid
+  # kafka
+  TELEGRAM_BOT_KAFKA_BROKERS:
+    secretName: userfilter/kafka
+    secretKey: brokers
+  TELEGRAM_BOT_KAFKA_CLIENT_ID:
+    secretName: userfilter/kafka
+    secretKey: clientid
+  TELEGRAM_BOT_KAFKA_LOGIN:
+    secretName: userfilter/kafka
+    secretKey: login
+  TELEGRAM_BOT_KAFKA_PASSWORD:
+    secretName: userfilter/kafka
+    secretKey: password
+  TELEGRAM_BOT_KAFKA_SASL_MECHANISM:
+    secretName: userfilter/kafka
+    secretKey: mechanism
+  # Solana
+  SOLANA_CLUSTER_NAME:
+    secretName: userfilter/solana
+    secretKey: cluster
+  SOLANA_CLUSTER_WS:
+    secretName: userfilter/solana
+    secretKey: clusterws
+  SOLANA_CLUSTER_RPC:
+    secretName: userfilter/solana
+    secretKey: clusterrpc
+  # Redis
+  REDIS_ADDRESS:
+    secretName: userfilter/redis
+    secretKey: host
+  REDIS_PASSWORD:
+    secretName: userfilter/redis
+    secretKey: password
+  JWT_PUBLIC_KEY_PEM_BASE64:
+    secretName: userfilter/auth
+    secretKey: jwtpublickeybase64
+  BOT_API_KEY:
+    secretName: userfilter/telegram
+    secretKey: api
+  # Secret
+  ORDER_KEY:
+    secretName: userfilter/swaps
+    secretKey: key
+
+  # Billing
+  TELEGRAM_BOT_GRPC_CLIENT_BILLING_ADDRESS:
+    secretName: userfilter/billing
+    secretKey: address
+
+env:
+  # Scratch config
+  SCRATCH_APP_NAME: senderbot
+  SCRATCH_APP_VERSION: 0.1
+  SCRATCH_SENTRY_DNS:
+
+  SCRATCH_BATCH_TIMEOUT: 1s
+
+  # Log Level
+  ORDER_LOG_LEVEL: DEBUG
+
+  # Postgres
+  ORDER_POSTGRESQL_MASTER_PORT: 5432
+  ORDER_POSTGRESQL_DBNAME: orders
+  ORDER_POSTGRESQL_MAX_CONNS: 50
+  ORDER_POSTGRESQL_MIN_CONNS: 1
+  ORDER_POSTGRESQL_MAX_CONN_LIFETIME: 1h
+  ORDER_POSTGRESQL_MAX_CONN_IDLE_TIME: 30m
+  ORDER_POSTGRESQL_HEALTHCHECK_PERIOD: 1m
+  ORDER_POSTGRESQL_CONNECT_TIMEOUT: 5s
+
+  # Nats
+  ORDER_NATS_ETHEREUM_FILTER_SUBJECT: OWL.ETH.FilterSubject_001
+  ORDER_NATS_BASE_FILTER_SUBJECT: OWL.BASE.FilterSubject_001
+  ORDER_NATS_BSC_FILTER_SUBJECT: OWL.BSC.FilterSubject_001
+  ORDER_NATS_SOL_FILTER_SUBJECT: OWL.SOL.FilterSubject_001
+  ORDER_NATS_ETHEREUM_FILTER_DELETE_SUBJECT: OWL.ETH.FilterSubjectDelete_001
+  ORDER_NATS_ETHEREUM_FILTER_BATCH_DELETE_SUBJECT: OWL.ETH.FilterSubjectBatchDelete_001
+  ORDER_NATS_BASE_FILTER_DELETE_SUBJECT: OWL.BASE.FilterSubjectDelete_001
+  ORDER_NATS_BASE_FILTER_BATCH_DELETE_SUBJECT: OWL.BASE.FilterSubjectBatchDelete_001
+  ORDER_NATS_BSC_FILTER_DELETE_SUBJECT: OWL.BSC.FilterSubjectDelete_001
+  ORDER_NATS_BSC_FILTER_BATCH_DELETE_SUBJECT: OWL.BSC.FilterSubjectBatchDelete_001
+  ORDER_NATS_SOL_FILTER_DELETE_SUBJECT: OWL.SOL.FilterSubjectDelete_001
+  ORDER_NATS_SOL_FILTER_BATCH_DELETE_SUBJECT: OWL.SOL.FilterSubjectBatchDelete_001
+  ORDER_NATS_ETHEREUM_FILTER_RULE_SUBJECT: OWL.ETH.FilterRuleSubject_001
+  ORDER_NATS_BASE_FILTER_RULE_SUBJECT: OWL.BASE.FilterRuleSubject_001
+  ORDER_NATS_BSC_FILTER_RULE_SUBJECT: OWL.BSC.FilterRuleSubject_001
+  ORDER_NATS_SOL_FILTER_RULE_SUBJECT: OWL.SOL.FilterRuleSubject_001
+
+  # Timeouts
+  ORDER_TIME_OUTS_GRACEFUL_SHUTDOWN: 30s
+
+  # Dump
+  ORDER_WORKERS_COUNT: 10
+  ORDER_SERVER_SEMA: 5
+
+  # Ethereum
+  ORDER_CONNECTION_TYPE: http
+  ORDER_POLLER_TIME: 1s
+
+  # Telegram config
+  TELEGRAM_BOT_TELEGRAM_POLLER_TIMEOUT: 10s
+
+  # Admin config
+  TELEGRAM_BOT_ADMIN_DEX_THREAD_ID: 2
+  TELEGRAM_BOT_ADMIN_SUPPORT_THREAD_ID: 4
+  TELEGRAM_BOT_ADMIN_NEW_FILTER_THREAD_ID: 10
+
+  # Kafka config
+  TELEGRAM_BOT_KAFKA_ETHEREUM_DEX_TOPIC: ethereum_parsed_dex
+  TELEGRAM_BOT_KAFKA_ETHEREUM_COIN_TOPIC: ethereum_parsed_coin
+  TELEGRAM_BOT_KAFKA_ETHEREUM_WALLET_TOPIC: ethereum_parsed_wallet
+  TELEGRAM_BOT_KAFKA_SOLANA_COIN_TOPIC: solana_parsed_coin
+  TELEGRAM_BOT_KAFKA_SOLANA_WALLET_TOPIC: solana_parsed_wallet
+  TELEGRAM_BOT_KAFKA_SOLANA_DEX_TOPIC: solana_parsed_dex
+  TELEGRAM_BOT_KAFKA_BINANCE_TOPIC: binance_raw_transactions
+  TELEGRAM_BOT_KAFKA_BASE_TOPIC: base_raw_transactions
+  TELEGRAM_BOT_KAFKA_BITCOIN_TOPIC: bitcoin_raw_transactions
+
+  # Solana
+  SOLANA_CLUSTER_RPS: 15
+
+  # Redis
+  REDIS_DB: 1
+
+  ORDER_WALLETS_SENDER_GRPC_CLIENT_ADDRESS: "wallets_sender:9049"
+  ORDER_GRPC_CLIENT_SWAP_ADDRESS: "swaps:9049"
+  ORDER_GRPC_CLIENT_SWAP_BASE_TOKEN: "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"
+  ORDER_GRPC_CLIENT_SWAP_BASE_TOKEN_DECIMALS: 6

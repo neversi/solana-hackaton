@@ -1,0 +1,96 @@
+syntax = "proto3";
+
+package gmgn_parser;
+option go_package = "github.com/neversi/solana-hackaton/gmgn_parser/pkg/pb/gmgn_parser";
+
+message WalletStatsRequest{
+  string wallet_address = 1;
+  string period = 2; // "1d", "7d", "30d", "all"
+}
+
+
+message WalletStatsResponse {
+  int64 code = 1;
+  string reason = 2;
+  string message = 3;
+  WalletStatsData data = 4;
+  WalletStatsRequest meta = 5;
+}
+
+message WalletStatsData {
+  int64 buy = 1;
+  int64 buy_1d = 2;
+  int64 buy_7d = 3;
+  int64 buy_30d = 4;
+  int64 sell = 5;
+  int64 sell_1d = 6;
+  int64 sell_7d = 7;
+  int64 sell_30d = 8;
+  double pnl = 9;
+  double pnl_1d = 10;
+  double pnl_7d = 11;
+  double pnl_30d = 12;
+  double all_pnl = 13;
+  double realized_profit = 14;
+  double realized_profit_1d = 15;
+  double realized_profit_7d = 16;
+  double realized_profit_30d = 17;
+  double unrealized_profit = 18;
+  double unrealized_pnl = 19;
+  double total_profit = 20;
+  double total_profit_pnl = 21;
+  string balance = 22;
+  string eth_balance = 23;
+  string sol_balance = 24;
+  string trx_balance = 25;
+  string bnb_balance = 26;
+  double total_value = 27;
+  double winrate = 28;
+  double token_sold_avg_profit = 29;
+  double history_bought_cost = 30;
+  double token_avg_cost = 31;
+  int64 token_num = 32;
+  int64 profit_num = 33;
+  int64 pnl_lt_minus_dot5_num = 34;
+  int64 pnl_minus_dot5_0x_num = 35;
+  int64 pnl_lt_2x_num = 36;
+  int64 pnl_2x_5x_num = 37;
+  int64 pnl_gt_5x_num = 38;
+  double gas_cost = 39;
+  bool bind = 40;
+  string avatar = 41;
+  string name = 42;
+  string ens = 43;
+  repeated string tags = 44;
+  WalletStatsTagRank tag_rank = 45;
+  string twitter_name = 46;
+  string twitter_username = 47;
+  bool twitter_bind = 48;
+  int64 twitter_fans_num = 49;
+  int64 followers_count = 50;
+  bool is_contract = 51;
+  int64 last_active_timestamp = 52;
+  Risk risk = 53;
+  double avg_holding_peroid = 54;
+  int64 updated_at = 55;
+  int64 refresh_requested_at = 56;
+  int64 follow_count = 57;
+  int64 remark_count = 58;
+  double total_volume = 59;
+}
+
+message WalletStatsTagRank {
+  int64 bluechip_owner = 1;
+}
+
+message Risk {
+  int64 token_active = 1;
+  int64 token_honeypot = 2;
+  double token_honeypot_ratio = 3;
+  int64 no_buy_hold = 4;
+  double no_buy_hold_ratio = 5;
+  int64 sell_pass_buy = 6;
+  double sell_pass_buy_ratio = 7;
+  int64 fast_tx = 8;
+  double fast_tx_ratio = 9;
+}

@@ -1,0 +1,73 @@
+envsFromSecrets:
+  # Kafka configuration
+  POLLER_KAFKA_BROKERS:
+    secretName: solana/kafka
+    secretKey: brokers
+  POLLER_KAFKA_LOGIN:
+    secretName: solana/kafka
+    secretKey: user
+  POLLER_KAFKA_PASSWORD:
+    secretName: solana/kafka
+    secretKey: password
+  POLLER_KAFKA_SASL_MECHANISM:
+    secretName: solana/kafka
+    secretKey: mechanism
+    
+  # SOLANA Cluster TODO uncomment when to prod
+  # POLLER_SOLANA_CLUSTER_NAME:
+  #   secretName: solana/rpc
+  #   secretKey: name
+  # POLLER_SOLANA_CLUSTER_WS:
+  #   secretName: solana/rpc
+  #   secretKey: ws
+  # POLLER_SOLANA_CLUSTER_RPC:
+  #   secretName: solana/rpc
+  #   secretKey: rpc
+
+  # PostgreSQL configuration
+  POLLER_POSTGRESQL_HOST:
+    secretName: gmgn_parser/postgres
+    secretKey: host
+  # POLLER_POSTGRESQL_USER:
+  #   secretName: gmgn_parser/postgres
+  #   secretKey: login
+  POLLER_POSTGRESQL_PASSWORD:
+    secretName: gmgn_parser/postgres
+    secretKey: password
+  # POLLER_POSTGRESQL_USER_ADMIN:
+  #   secretName: gmgn_parser/postgres
+  #   secretKey: login
+  POLLER_POSTGRESQL_PASSWORD_ADMIN:
+    secretName: gmgn_parser/postgres
+    secretKey: password
+
+env:
+  # General configuration
+  LOG_LEVEL: "DEBUG"
+  POLLER_ENV: "dev"
+
+  # Polling configuration
+  POLLING_MINT_ADDRESS: "57FwwimdkSGqdJsLvfDm7ScvzjDqqDXw7AFDCfNxQ77D"
+  POLLING_ACCOUNT_ADDRESS: "6SwornJQYd3TxVz1tFLsrYB4Zh6JWHVcRwzstHrDfeQ8"
+  POLLING_TYPE: "trader"
+
+  # Kafka configuration
+  POLLER_KAFKA_EVENT_TOPIC: "trader_poller_events"
+  POLLER_KAFKA_CLIENT_ID: "trader-poller"
+
+  # PostgreSQL configuration
+  POLLER_POSTGRESQL_MASTER_PORT: "5432"
+  POLLER_POSTGRESQL_USER_ADMIN: "chill_admin"
+  POLLER_POSTGRESQL_USER: "chill_admin"
+  POLLER_POSTGRESQL_MAX_CONNS: "50"
+  POLLER_POSTGRESQL_MIN_CONNS: "1"
+  POLLER_POSTGRESQL_DBNAME: "poller"
+  POLLER_POSTGRESQL_MAX_CONN_LIFETIME: "1h"
+  POLLER_POSTGRESQL_MAX_CONN_IDLE_TIME: "30m"
+  POLLER_POSTGRESQL_HEALTHCHECK_PERIOD: "1m"
+  POLLER_POSTGRESQL_CONNECT_TIMEOUT: "5s"
+  POLLER_POSTGRESQL_TABLE: "trader_poller"
+
+  SOLANA_CLUSTER_NAME: "devnet"
+  SOLANA_CLUSTER_WS: "wss://api.devnet.solana.com"
+  SOLANA_CLUSTER_RPC: "https://api.devnet.solana.com"

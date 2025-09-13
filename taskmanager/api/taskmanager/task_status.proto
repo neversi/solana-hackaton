@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package taskmanager;
+option go_package = "github.com/neversi/solana-hackaton/taskmanager/pkg/pb/taskmanager";
+
+enum TaskStatus {
+  FAILED = 0;
+  IN_PROGRESS = 1;
+  COMPLETED = 2;
+}

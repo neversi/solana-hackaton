@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package trade_poller;
+option go_package = "github.com/neversi/solana-hackaton/poller/pkg/pb/poller";
+
+
+enum LenderStatus {
+  LENDER_STATUS_UNKNOWN = 0;
+  LENDER_STATUS_DEPOSITED = 1;
+}
+
+message UpdateLenderAccount {
+  uint64 deposit_amount = 1;
+  uint32 decimals = 2;
+  string public_address = 3;
+  LenderStatus status = 4;
+}

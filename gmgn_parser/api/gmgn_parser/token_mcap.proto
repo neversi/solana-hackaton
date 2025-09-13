@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package gmgn_parser;
+option go_package = "github.com/neversi/solana-hackaton/gmgn_parser/pkg/pb/gmgn_parser";
+
+message TokenMcapRequest{
+  string token_address = 1;
+  string resolution = 2;
+  int32 limit = 3;
+}
+
+message TokenMcapResponse {
+  int64 code = 1;
+  string reason = 2;
+  string message = 3;
+  TokenMcapData data = 4;
+  string token_address = 11;
+}
+
+message TokenMcapData {
+  repeated TokenMcapCandle list = 1;
+}
+
+message TokenMcapCandle {
+  int64 time = 1;
+  string open = 2;
+  string close = 3;
+  string high = 4;
+  string low = 5;
+  string volume = 6;
+  string source = 7;
+  string amount = 8;
+}

@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package tmcron;
+option go_package = "github.com/neversi/solana-hackaton/taskmanager/pkg/pb/tmcron";
+
+import "taskmanager/task_payload.proto";
+
+message CronTaskResponse {
+    uint64 cron_task_id = 1;
+    string service = 2;
+    string priority = 3;
+    taskmanager.TaskPayload task_payload = 4;
+    string interval = 5;
+    string created_at = 6;
+    string updated_at = 7;
+}
+    

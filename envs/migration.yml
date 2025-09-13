@@ -1,0 +1,41 @@
+envsFromSecrets:
+  # pg
+  USERFILTER_POSTGRESQL_HOST:
+    secretName: userfilter/postgres
+    secretKey: host
+  USERFILTER_POSTGRESQL_USER:
+    secretName: userfilter/postgres
+    secretKey: user
+  USERFILTER_POSTGRESQL_USER_ADMIN:
+    secretName: userfilter/postgres
+    secretKey: user
+  USERFILTER_POSTGRESQL_PASSWORD:
+    secretName: userfilter/postgres
+    secretKey: password
+  USERFILTER_POSTGRESQL_PASSWORD_ADMIN:
+    secretName: userfilter/postgres
+    secretKey: password
+
+env:
+  # Scratch config
+  SCRATCH_APP_NAME: migrator
+  SCRATCH_APP_VERSION: 0.1
+  SCRATCH_SENTRY_DNS:
+
+  SCRATCH_BATCH_TIMEOUT: 1s
+
+  # Log Level
+  USERFILTER_LOG_LEVEL: DEBUG
+
+  # Postgres
+  USERFILTER_POSTGRESQL_MASTER_PORT: 5432
+  USERFILTER_POSTGRESQL_DBNAME: userfilter
+  USERFILTER_POSTGRESQL_MAX_CONNS: 50
+  USERFILTER_POSTGRESQL_MIN_CONNS: 1
+  USERFILTER_POSTGRESQL_MAX_CONN_LIFETIME: 1h
+  USERFILTER_POSTGRESQL_MAX_CONN_IDLE_TIME: 30m
+  USERFILTER_POSTGRESQL_HEALTHCHECK_PERIOD: 1m
+  USERFILTER_POSTGRESQL_CONNECT_TIMEOUT: 5s
+
+  # Timeouts
+  USERFILTER_TIME_OUTS_GRACEFUL_SHUTDOWN: 30s

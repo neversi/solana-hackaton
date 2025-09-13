@@ -1,0 +1,45 @@
+log_level: "DEBUG"
+
+env: "local"
+
+polling:
+  mint: "57FwwimdkSGqdJsLvfDm7ScvzjDqqDXw7AFDCfNxQ77D"
+  account: "6SwornJQYd3TxVz1tFLsrYB4Zh6JWHVcRwzstHrDfeQ8"
+  type: "trader"
+
+kafka:
+  kafka_brokers: ["localhost:9092"]
+  kafka_login: ""
+  kafka_password: ""
+  event_topic: "trader_poller_events"
+  client_id: "mocksender"
+  sasl_mechanism: "SCRAM-SHA-256"
+
+# EsRDdBdueqkw3jYUZ7Qzo3D47YUQgenPeH4hW8v8bPwp - account1 
+# H6ipW6yqsKbDBCzLad7KaG8k29mhwZgpRfhbDD8bkwiP - account2
+
+# solana_cluster:
+#   cluster_name: quicknode
+#   cluster_ws: wss://young-practical-friday.solana-mainnet.quiknode.pro/4f102c02f3a4b60f4f039af0e9a360b5a71059e6
+#   cluster_rpc: https://young-practical-friday.solana-mainnet.quiknode.pro/4f102c02f3a4b60f4f039af0e9a360b5a71059e6
+
+solana_cluster:
+  cluster_name: solana-devnet
+  cluster_ws: wss://api.devnet.solana.com
+  cluster_rpc: https://api.devnet.solana.com
+
+postgresql:
+  host: 'localhost'
+  master_port: 5432
+  login: 'user'
+  login_admin: 'user'
+  password: 'admin'
+  password_admin: 'admin'
+  db: 'poller'
+  max_conns: 50
+  min_conns: 1
+  max_conn_lifetime: 1h
+  max_conn_idle_time: 30m
+  healthcheck_period: 1m
+  connect_timeout: 5s
+  poller_table: "trader_poller"

@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package order;
+
+option go_package = "github.com/neversi/solana-hackaton/order/pkg/pb/order";
+
+message OrderData {
+  string trader_address = 1;
+  string token_address = 2;
+  double buy_amount = 3;
+  double buy_amount_in_usd = 4;
+  double sell_amount = 5;
+  double sell_amount_in_usd = 6;
+  string  status = 7;
+}
+
+/*
+trader_account  VARCHAR(255) NOT NULL REFERENCES trader_account(account) ON DELETE CASCADE,
+    token_address   VARCHAR(255) NOT NULL,
+    buy_amount      NUMERIC(36, 18) NOT NULL,
+    buy_amount_in_usd NUMERIC(36, 18) NOT NULL,
+    sell_amount NUMERIC(36, 18) NOT NULL,
+    sell_amount_in_usd NUMERIC(36, 18) NOT NULL,
+    status          order_status NOT NULL DEFAULT 'PENDING',
+    updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+*/

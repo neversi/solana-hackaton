@@ -1,0 +1,58 @@
+envsFromSecrets:
+  TASKMANAGER_POSTGRESQL_HOST:
+    secretName: taskmanager/postgres
+    secretKey: host
+  TASKMANAGER_POSTGRESQL_USER:
+    secretName: taskmanager/postgres
+    secretKey: user
+  TASKMANAGER_POSTGRESQL_USER_ADMIN:
+    secretName: taskmanager/postgres
+    secretKey: user
+  TASKMANAGER_POSTGRESQL_PASSWORD:
+    secretName: taskmanager/postgres
+    secretKey: password
+  TASKMANAGER_POSTGRESQL_PASSWORD_ADMIN:
+    secretName: taskmanager/postgres
+    secretKey: password
+  TASKMANAGER_KAFKA_BROKERS:
+    secretName: taskmanager/kafka
+    secretKey: host
+  TASKMANAGER_KAFKA_LOGIN:
+    secretName: taskmanager/kafka
+    secretKey: user
+  TASKMANAGER_KAFKA_PASSWORD:
+    secretName: taskmanager/kafka
+    secretKey: password
+  TASKMANAGER_KAFKA_SASL_MECHANISM:
+    secretName: taskmanager/kafka
+    secretKey: mechanism
+
+env:
+  # Scratch config
+  SCRATCH_APP_NAME: "taskproducer"
+  SCRATCH_APP_VERSION: "0.1"
+  SCRATCH_SENTRY_DNS: ""
+  SCRATCH_BATCH_TIMEOUT: "1s"
+
+  # Общие настройки
+  TASKMANAGER_LOG_LEVEL: "DEBUG"
+  TASKMANAGER_ENV: "local"
+
+  # Общие настройки Taskmanager
+  TASKMANAGER_GRPC_ADDRESS: "taskmanager:9049"
+
+
+  # Таймауты
+  TASKMANAGER_TIME_OUTS_GRACEFUL_SHUTDOWN: "30s"
+
+  # Настройки PostgreSQL
+  TASKMANAGER_POSTGRESQL_MASTER_PORT: "5432"
+  TASKMANAGER_POSTGRESQL_DBNAME: "taskmanager"
+  TASKMANAGER_POSTGRESQL_MAX_CONNS: "50"
+  TASKMANAGER_POSTGRESQL_MIN_CONNS: "1"
+  TASKMANAGER_POSTGRESQL_MAX_CONN_LIFETIME: "1h"
+  TASKMANAGER_POSTGRESQL_MAX_CONN_IDLE_TIME: "30m"
+  TASKMANAGER_POSTGRESQL_HEALTHCHECK_PERIOD: "1m"
+  TASKMANAGER_POSTGRESQL_CONNECT_TIMEOUT: "5s"
+
+  DUMP_CHUNK_SIZE: "10000"

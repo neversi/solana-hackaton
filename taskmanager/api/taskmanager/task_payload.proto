@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package taskmanager;
+option go_package = "github.com/neversi/solana-hackaton/taskmanager/pkg/pb/taskmanager";
+
+message TaskPayload {
+  oneof task_payload {
+    DexScreenerInfo dexscreener_info = 1;
+    GmgnInfo gmgn_info = 2;
+  }
+}
+
+message DexScreenerInfo {
+  ChainID chain_id = 1;
+  string token_address = 2;
+}
+
+message GmgnInfo {
+  bytes data = 1;
+  string dest_topic = 2;
+}
+
+enum ChainID {
+	SOL = 0;
+	ETH = 1;
+}

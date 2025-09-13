@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+package gmgn_parser;
+option go_package = "github.com/neversi/solana-hackaton/gmgn_parser/pkg/pb/gmgn_parser";
+
+import "gmgn_parser/swaps.proto";
+import "gmgn_parser/wallets.proto";
+import "gmgn_parser/traders.proto";
+import "gmgn_parser/candleBars.proto";
+
+
+import "gmgn_parser/new_pairs.proto";
+import "gmgn_parser/holders.proto";
+import "gmgn_parser/wallet_holdings.proto";
+import "gmgn_parser/wallet_stat.proto";
+import "gmgn_parser/daily_profit.proto";
+import "gmgn_parser/wallet_activity.proto";
+import "gmgn_parser/hot_wallets.proto";
+import "gmgn_parser/token_stat.proto";
+import "gmgn_parser/token_mcap.proto";
+
+message TaskPayload {
+  oneof task_payload {
+    SwapsRequest swaps_request = 1;
+    WalletsRequest wallets_request = 2;
+    TradersRequest traders_request = 3;
+    CandlesRequest candles_request = 4;
+    NewPairsRequest new_pairs_request = 5;
+    HoldersRequest holders_request = 6;
+    WalletHoldingsRequest wallet_holdings_request = 7;
+    WalletStatsRequest wallet_stats_request = 8;
+    DailyProfitRequest daily_profit_request = 9;
+    WalletActivityRequest wallet_activity_request = 10;
+    HotWalletsRequest hot_wallets_request = 11;
+    TokenStatsRequest token_stats_request = 12;
+    TokenMcapRequest token_mcap_request = 13;
+  }
+}
+
+
+
+message TaskParsingResponse {
+  string task_id = 1; // task id
+ oneof task_response {
+    SwapsResponse swaps_response = 2;
+    WalletsResponse wallets_response = 3;
+    TradersResponse traders_response = 4;
+    CandlesResponse candles_response = 5;
+    NewPairsResponse new_pairs_response = 6;
+    HoldersResponse holders_response=7;
+    WalletHoldingsResponse wallet_holdings_response = 8;
+    WalletStatsResponse wallet_stats_response = 9;
+    DailyProfitResponse daily_profit_response = 10;
+    WalletActivityResponse wallet_activity_response = 11;
+    HotWalletsResponse hot_wallets_response = 12;
+    TokenStatsResponse token_stats_response = 13;
+    TokenMcapResponse token_mcap_response = 14;
+  }
+}
+

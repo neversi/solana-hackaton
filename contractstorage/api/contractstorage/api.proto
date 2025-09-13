@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+package contractstorage;
+option go_package = "github.com/neversi/solana-hackaton/contractstorage/pkg/pb/contractstorage";
+
+import "google/api/annotations.proto";
+import "protoc-gen-openapiv2/options/annotations.proto";
+
+import "contractstorage/save_contract.proto";
+import "contractstorage/get_ticker.proto";
+import "contractstorage/list_dex.proto";
+import "contractstorage/get_solana_token.proto";
+import "contractstorage/search_solana_tokens.proto";
+import "contractstorage/jupiter_tokens.proto";
+import "contractstorage/list_solana_by_name.proto";
+
+option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_swagger) = {
+  info: {
+    title: "OwLidar ContractStorage API"
+    version: "0.1"
+  }
+  schemes: HTTPS;
+  host: "api.owlidar.com";
+  base_path: "/wallets_sender";
+  consumes: "application/json";
+  produces: "application/json";
+};
+
+service ContractStorage {
+  //
+  rpc SaveAndGetContractByAddress (SaveContractByAddressRequest) returns (SaveContractByAddressResponse);
+  rpc GetTokenTicker (GetTokenTickerRequest) returns (GetTokenTickerResponse);
+  rpc GetDEXName (GetDEXNameRequest) returns (GetDEXNameResponse);
+  rpc GetContractABI(GetContractABIRequest) returns (GetContractABIResponse);
+  rpc GetSolanaToken (GetSolanaTokenRequest) returns (GetSolanaTokenResponse);
+  rpc ListDEX (ListDEXRequest) returns (ListDEXResponse);
+
+  // Новые методы для работы с Solana токенами
+  rpc SearchSolanaTokens (SearchSolanaTokensRequest) returns (SearchSolanaTokensResponse) {
+    option (google.api.http) = {
+      post: "/v1/contract/storage/search/token";
+      body: "*";
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Найти токен по названию или символу";
+      description: "Найти токен по названию или символу в солане";
+      tags: "Токены";
+    };
+  }
+
+  // Пагинация по имени из кеша
+  rpc ListSolanaTokens (ListSolanaTokensRequest) returns (ListSolanaTokensResponse) {
+    option (google.api.http) = {
+      post: "/v1/contract/storage/list";
+      body: "*";
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Получить список токенов";
+      description: "Получить список токенов соланы";
+      tags: "Токены";
+    };
+  }
+}

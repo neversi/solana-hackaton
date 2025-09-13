@@ -1,0 +1,83 @@
+syntax = "proto3";
+
+package dexscreener;
+option go_package = "github.com/neversi/solana-hackaton/dex/pkg/pb/dex";
+
+message Token {
+  string address = 1;
+  string name = 2;
+  string symbol = 3;
+}
+
+message Txns {
+  int32 buys = 1;
+  int32 sells = 2;
+}
+
+message Volume {
+  double h24 = 1;
+  double h6 = 2;
+  double h1 = 3;
+  double m5 = 4;
+}
+
+message PriceChange {
+  double m5 = 1;
+  double h1 = 2;
+  double h6 = 3;
+  double h24 = 4;
+}
+
+message Liquidity {
+  double usd = 1;
+  double base = 2;
+  double quote = 3;
+}
+
+message Website {
+  string label = 1;
+  string url = 2;
+}
+
+message Social {
+  string type = 1;
+  string url = 2;
+}
+
+message Info {
+  string imageUrl = 1;
+  string header = 2;
+  string openGraph = 3;
+  repeated Website websites = 4;
+  repeated Social socials = 5;
+}
+
+message DexScreenerResponse {
+  string chainId = 1;
+  string dexId = 2;
+  string url = 3;
+  string pairAddress = 4;
+  Token baseToken = 5;
+  Token quoteToken = 6;
+  string priceNative = 7;
+  string priceUsd = 8;
+  map<string, Txns> txns = 9;
+  Volume volume = 10;
+  PriceChange priceChange = 11;
+  Liquidity liquidity = 12;
+  double fdv = 13;
+  double marketCap = 14;
+  int64 pairCreatedAt = 15;
+  Info info = 16;
+  int32 boostsActive = 17;
+}
+
+message DataInfo {
+  repeated DexScreenerResponse dexResponse = 1;
+}
+
+message TaskManagerResponse {
+  oneof taskManagerResponse {
+    DataInfo datainfo = 1;
+  }
+}
